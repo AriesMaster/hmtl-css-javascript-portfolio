@@ -106,7 +106,7 @@
         <div class="section-heading">
           <p class="eyebrow mono">02 / System Users</p>
           <h2>Four Roles, One Procurement Workflow</h2>
-          <p>StockFlow is an internal employee system supporting multiple accounts per role. Administrators provision employee accounts; public registration is not available.</p>
+          <p>StockFlow is an internal employee system supporting multiple accounts per role. Administrators provision employee accounts; public registration is not available. An optional portfolio demo provides four protected shared accounts when enabled.</p>
         </div>
         <div class="grid grid-two">
           <article class="card"><span class="card-number mono">01 — ADMIN</span><h3>Administrator</h3><p>Manage employee accounts, suppliers, products and catalogue prices. Administrators can manage drafts, review other employees’ submissions and record deliveries.</p></article>
@@ -178,6 +178,18 @@
           <article class="card"><span class="card-number mono">02 — SESSIONS</span><h3>JWT &amp; Session Lifecycle</h3><p>Signed 15-minute access tokens, seven-day sessions and SHA-256 refresh-token digests. Transactional rotation uses a pessimistic session lock and revokes a session on detected reuse. PostgreSQL concurrency tests verify refresh rotation and replay handling.</p></article>
           <article class="card"><span class="card-number mono">03 — AUTHORIZATION</span><h3>Angular Security Boundary</h3><p>Signals keep access tokens in memory. The interceptor restricts token attachment to API paths; guards control navigation. The backend enforces employee, supplier, product and catalogue roles. All active roles can read orders and inventory. Purchasing roles manage drafts, approval roles decide another employee’s submission, and warehouse roles record receipts.</p></article>
         </div>
+        <div class="section-heading" style="margin-top:32px">
+          <p class="eyebrow mono">Public Demo / Engineering Trade-offs</p>
+          <h2>Interactive Access Without Account Lockouts</h2>
+          <p>The optional portfolio demo uses the real authentication system and four shared role accounts, rather than a read-only simulation. Visitors can explore the purchasing lifecycle, manage sample records and test employee administration with fictional details.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="card-number mono">01 — USABILITY</span><h3>Accessible Role-Based Demo</h3><p>When demo mode is enabled, the login page displays deliberately public credentials for Administrator, Purchasing Officer, Approver and Warehouse Officer. Visitors can enter the credentials manually or prefill the normal sign-in form, then exercise each role's actual permissions.</p></article>
+          <article class="card"><span class="card-number mono">02 — ACCOUNT PROTECTION</span><h3>Prevent Shared Account Lockouts</h3><p>The backend prevents the four reserved demo identities from being reassigned or deactivated. The interface explains this restriction and directs visitors to create a sample employee to test role changes and account activation. Ordinary employee management remains available; the safeguard is intentional, not missing functionality.</p></article>
+          <article class="card"><span class="card-number mono">03 — RECOVERY &amp; TRADE-OFFS</span><h3>Non-Destructive Credential Recovery</h3><p>With demo mode enabled, backend startup restores the reserved credentials, roles and active status when necessary, revoking sessions for repaired accounts while preserving orders, suppliers, inventory and unrelated employees. Shared business data can change between visits. Public access must only be enabled on a wholly fictional dataset.</p></article>
+        </div>
+        <p class="architecture-note" style="color:var(--muted);margin-top:16px">The demo is opt-in and disabled by default. Backend and frontend implementation checks have passed; hosted activation and end-to-end public login verification are still pending. Credential restoration is not a full business-data reset. This design prioritizes practical recruiter access using the existing hosting infrastructure.</p>
+        <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/public-demo.md">Demo Access &amp; Recovery Design</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">Backend Verification</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46280478808">Frontend Verification</a></div>
         <div class="architecture" style="margin-top:28px">
           <div class="architecture-flow"><div class="architecture-node"><strong>Angular</strong><small>Reactive forms · Signals · Guards</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>Spring Boot</strong><small>Security · Domain services · REST boundary</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div>
           <p class="architecture-note">Authorization and lifecycle rules are enforced on the API. Receipt creation, order updates, inventory balances and stock movements are committed together or rolled back together.</p>
@@ -299,7 +311,7 @@
             <p>Complete manual rejection, partial receiving, report filtering and CSV export checks. Review security, performance and observability.</p>
           </article>
           <article class="card"><span class="card-number mono">VERIFICATION</span><h3>Cloud Preview</h3>
-            <p>Verify the latest hosted deployment and session/role workflows, and configure isolated public demo access before making credentials available.</p>
+            <p>Verify the latest hosted deployment and session/role workflows, confirm the hosted dataset is wholly fictional, and enable and test the optional public demo before advertising it.</p>
           </article>
         </div>
       </div>
