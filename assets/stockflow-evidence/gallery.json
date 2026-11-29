@@ -1,0 +1,62 @@
+[
+  {
+    "file": "backend-maven-tests.webp",
+    "title": "Backend Maven verification",
+    "caption": "134 tests passed; no failures, errors or skips."
+  },
+  {
+    "file": "frontend-local-test-summary.webp",
+    "title": "Local frontend test checkpoint",
+    "caption": "148 tests across 24 files before the successful pull; latest CI reports 150."
+  },
+  {
+    "file": "angular-production-build.webp",
+    "title": "Angular production build",
+    "caption": "317.81 kB initial raw bundle, 86.18 kB estimated transfer, lazy feature chunks."
+  },
+  {
+    "file": "backend-ci-summary.webp",
+    "title": "Java continuous integration",
+    "caption": "Successful CI in 56 seconds; two artifacts."
+  },
+  {
+    "file": "frontend-ci-summary.webp",
+    "title": "Angular continuous integration",
+    "caption": "Successful CI in 31 seconds; one artifact."
+  },
+  {
+    "file": "flyway-migrations.webp",
+    "title": "Database schema versioning",
+    "caption": "All eight hosted Flyway migrations succeeded."
+  },
+  {
+    "file": "database-erd.webp",
+    "title": "Logical entity relationships",
+    "caption": "Simplified ERD showing the 13 application tables."
+  },
+  {
+    "file": "docker-images.webp",
+    "title": "Containerized application",
+    "caption": "StockFlow backend and PostgreSQL images in Docker Desktop."
+  },
+  {
+    "file": "testcontainers-ryuk.webp",
+    "title": "Automated container cleanup",
+    "caption": "Ryuk running; the screenshot does not show a running PostgreSQL container."
+  },
+  {
+    "file": "render-deployment.webp",
+    "title": "Backend cloud deployment",
+    "caption": "Render reports the backend deployment live."
+  },
+  {
+    "file": "netlify-deployment.webp",
+    "title": "Frontend cloud deployment",
+    "caption": "Netlify published the frontend commit."
+  },
+  {
+    "file": "demo-account-protection.webp",
+    "title": "Recruiter access protection",
+    "caption": "Deployed administrator screen showing protected shared demo accounts."
+  }
+]
