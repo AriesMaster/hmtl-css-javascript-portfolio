@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="description"
-    content="StockFlow case study on supplier catalogues, purchase order approvals, transactional goods receiving and inventory tracking.">
+    content="StockFlow case study on supplier catalogues, purchase order approvals, transactional goods receiving, inventory tracking and live reporting.">
 
   <title>StockFlow | Full-Stack Case Study</title>
 
@@ -42,10 +42,10 @@
         <p class="eyebrow mono">Full-Stack Software Engineering Case Study</p>
         <h1>Stock<span>Flow</span></h1>
         <p class="hero-description">
-          StockFlow helps a small hardware store manage procurement, from supplier catalogues and purchase orders to approvals, goods receiving and inventory tracking.
+          StockFlow helps a small hardware store manage procurement, from supplier catalogues and purchase orders to approvals, goods receiving, inventory tracking and reporting.
         </p>
         <p class="hero-description">
-          The system preserves agreed supplier prices, separates purchasing from approval and records deliveries and stock movements in a single database transaction.
+          The system preserves agreed supplier prices, separates purchasing from approval and records deliveries and stock movements in a single database transaction. Live reports distinguish committed purchases, received goods and outstanding quantities.
         </p>
         <div class="tech-tags">
           <span class="tag">Angular 22</span>
@@ -85,7 +85,7 @@
         <div class="section-heading">
           <p class="eyebrow mono">01 / Project Overview</p>
           <h2>From Supplier Catalogue to Inventory</h2>
-          <p>The implemented workflow covers supplier-specific catalogues, purchase order creation and editing, approval decisions, partial and full receiving, inventory balances and stock movement history.</p>
+          <p>The implemented workflow covers supplier-specific catalogues, purchase order creation and editing, approval decisions, partial and full receiving, inventory balances, stock movement history and live reporting.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">01 — PROCUREMENT</span><h3>Purchase Orders</h3>
@@ -114,7 +114,7 @@
           <article class="card"><span class="card-number mono">03 — APPROVER</span><h3>Approver</h3><p>Approve or reject pending submissions made by another employee. Rejection requires a reason.</p></article>
           <article class="card"><span class="card-number mono">04 — WAREHOUSE</span><h3>Warehouse Officer</h3><p>Record actual delivered quantities, inspect receipt history and monitor inventory balances.</p></article>
         </div>
-        <p class="architecture-note" style="color:var(--muted)">Every active role can read suppliers, products, offers, orders and inventory. Spring Security checks permissions on each request; self-approval is forbidden.</p>
+        <p class="architecture-note" style="color:var(--muted)">Every active role can read suppliers, products, offers, orders, inventory and business reports. Spring Security checks permissions on each request; self-approval is forbidden.</p>
       </div>
     </section>
 
@@ -123,25 +123,25 @@
         <div class="section-heading">
           <p class="eyebrow mono">03 / System Architecture</p>
           <h2>Angular, Spring Boot and PostgreSQL</h2>
-          <p>Angular provides protected role-specific workspaces. Spring Boot exposes authentication, catalogue, purchasing, approval and receipt APIs. PostgreSQL stores business records and audit history.</p>
+          <p>Angular provides protected role-specific workspaces. Spring Boot exposes authentication, catalogue, purchasing, approval, receipt and reporting APIs. PostgreSQL stores business records and audit history.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">01 — FRONTEND</span><h3>Angular Frontend</h3>
-            <p>Angular connects employee, catalogue, purchase order, approval, delivery and inventory screens to the API, with role-aware actions and paginated directories.</p>
+            <p>Angular connects employee, catalogue, purchase order, approval, delivery and inventory screens to the API, with role-aware actions, paginated directories, live dashboards, date filters and CSV exports.</p>
           </article>
           <article class="card"><span class="card-number mono">02 — BACKEND</span><h3>Java Domain Model</h3>
             <p>Java services enforce lifecycle rules, separation of duties, quantity validation and receipt idempotency. Typed errors communicate business-rule failures.</p>
           </article>
           <article class="card"><span class="card-number mono">03 — DATABASE</span><h3>Relational Model</h3>
-            <p>Flyway V1–V8 define the business schema and audit fields. JPA supports catalogue and purchase order persistence; Spring JDBC uses explicit row locks and atomic writes for receiving and stock movements.</p>
+            <p>Flyway V1–V8 define the business schema and audit fields. JPA supports catalogue and purchase order persistence; Spring JDBC uses explicit row locks and atomic writes for receiving and stock movements, and read-only repeatable-read transactions for reporting.</p>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section section-alt" id="implementation">
-      <div class="container"><div class="section-heading"><p class="eyebrow mono">04 / Implementation checkpoint</p><h2>Procurement and Inventory Workflow</h2><p>Staff can progress from agreed supplier prices to approved orders and recorded deliveries. Saved orders preserve price snapshots; stock changes only when receipts are recorded.</p></div>
-      <div class="grid"><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Supplier and Product Catalogues</h3><p>Administrators manage suppliers and products, then link products to suppliers with supplier-specific prices. Active roles can read; administrator-only writes are enforced by the API.</p></article><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Purchase Orders and Approvals</h3><p>Administrators and purchasing officers create and submit drafts. An independent authorized reviewer approves or rejects the submission, with employee and time audit fields.</p></article><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Receiving and Stock</h3><p>Approved orders accept partial or full deliveries. Transactional receipts update outstanding quantities, inventory balances and movement history.</p></article></div></div>
+      <div class="container"><div class="section-heading"><p class="eyebrow mono">04 / Implementation checkpoint</p><h2>Procurement, Inventory and Reporting</h2><p>Staff can progress from agreed supplier prices to approved orders and recorded deliveries. Saved orders preserve price snapshots; stock changes only when receipts are recorded.</p></div>
+      <div class="grid"><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Supplier and Product Catalogues</h3><p>Administrators manage suppliers and products, then link products to suppliers with supplier-specific prices. Active roles can read; administrator-only writes are enforced by the API.</p></article><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Purchase Orders and Approvals</h3><p>Administrators and purchasing officers create and submit drafts. An independent authorized reviewer approves or rejects the submission, with employee and time audit fields.</p></article><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Receiving and Stock</h3><p>Approved orders accept partial or full deliveries. Transactional receipts update outstanding quantities, inventory balances and movement history.</p></article><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Live Dashboards and Reporting</h3><p>Role-specific metrics, order status charts, recent activity, date-filtered supplier totals and safe CSV serialization use actual business records.</p></article><article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Usability and Accessibility</h3><p>Consistent surfaces, quick actions, clear status labels, guided forms, role-specific help and responsive public and employee navigation support first-time users.</p></article><article class="card"><span class="card-number mono">ENGINEERING</span><h3>Consistent Reporting</h3><p>SQL aggregates and typed DTOs use repeatable-read transactions and saved unit prices. Commitments exclude pending, rejected and cancelled orders; values do not represent payments. No additional reporting tables are required.</p></article></div></div>
     </section>
     <section class="section" id="workflow">
       <div class="container">
@@ -191,17 +191,17 @@
         <div class="section-heading">
           <p class="eyebrow mono">07 / Testing and Verification</p>
           <h2>Automated Testing &amp; Verification</h2>
-          <p>The 28 November 2026 Maven verification passed 130 tests and packaged the JAR. The Angular production build succeeded and 141 Vitest tests passed. Flyway V1–V8 passed isolated PostgreSQL integration verification.</p>
+          <p>On 29 November 2026, the reporting milestone passed Maven verification and the Angular production build, with 132 backend and 145 frontend tests. Flyway V1–V8 passed isolated PostgreSQL integration verification. Later interface and homepage/navigation regression checks passed GitHub Actions.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">BACKEND</span><h3>Backend Tests</h3>
-            <p>JUnit, MockMvc and PostgreSQL integration tests cover authentication, catalogue operations, approval permissions, quantity validation, transactional receipts and duplicate retry handling.</p>
+            <p>JUnit, MockMvc and PostgreSQL integration tests cover authentication, catalogue operations, approval permissions, quantity validation, transactional receipts, duplicate retry handling, reporting totals and role restrictions.</p>
           </article>
           <article class="card"><span class="card-number mono">FRONTEND</span><h3>Frontend Tests</h3>
-            <p>Vitest covers authentication, guards, catalogue directories, approval actions, receiving quantities, HTTP services and retry behavior.</p>
+            <p>Vitest covers authentication, guards, catalogue directories, approval actions, receiving quantities, HTTP services, retry behavior, dashboard rendering, date validation, CSV serialization and login navigation recovery.</p>
           </article>
           <article class="card"><span class="card-number mono">VERIFICATION</span><h3>Cloud and Browser Checks</h3>
-            <p>Local browser verification confirmed draft editing and cancellation, submission, independent approval, delivery queue and inventory reads. Manual rejection, receipt posting and the full hosted workflow remain to be verified.</p>
+            <p>All four role workspaces, full delivery recording and stock/report reconciliation were verified locally. One received order produced one unit of stock and R65.00 in received value; a subsequent pending order was excluded from commitments. Manual rejection, partial receipt, date filters, CSV downloads and hosted acceptance remain to be checked. Latest homepage/header/footer CI passed; its browser check remains pending.</p>
           </article>
         </div>
       </div>
@@ -210,7 +210,7 @@
     <section class="section" id="deployment">
       <div class="container">
         <div class="section-heading"><p class="eyebrow mono">08 / DevOps &amp; Cloud Infrastructure</p><h2>From Source Code to Cloud Container</h2><p>Multi-stage Docker packaging separates the Maven build from the Java runtime. GitHub Actions verifies changes independently of image packaging.</p></div>
-        <div class="architecture" style="margin-bottom:24px"><div class="architecture-flow" ><div class="architecture-node" style="min-width:0"><strong>GitHub repository</strong><small>Java source · Dockerfile</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Render build server</strong><small>Maven · JDK 21 · Docker image</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Render cloud container</strong><small>JRE 21 · Spring Boot REST API</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Supabase PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div><p class="architecture-note">Render health and the Netlify CSRF proxy response were verified on 26 November 2026. Local tests and builds for the latest feature branches succeeded on 28 November. The latest hosted deployment and complete cloud browser workflows remain unverified.</p></div>
+        <div class="architecture" style="margin-bottom:24px"><div class="architecture-flow" ><div class="architecture-node" style="min-width:0"><strong>GitHub repository</strong><small>Java source · Dockerfile</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Render build server</strong><small>Maven · JDK 21 · Docker image</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Render cloud container</strong><small>JRE 21 · Spring Boot REST API</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Supabase PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div><p class="architecture-note">Render health and the Netlify CSRF proxy response were verified on 26 November 2026. Local reporting tests and builds succeeded on 29 November; subsequent frontend refinements passed CI. The latest hosted deployment and complete cloud browser workflows remain unverified.</p></div>
         <div class="grid">
           <article class="card"><span class="card-number mono">DOCKER</span><h3>Containerization</h3><p>Java 21 JDK build stage, executable Spring Boot JAR, Java 21 JRE runtime and non-root container user. Docker Desktop with WSL 2 supports local development.</p></article>
           <article class="card"><span class="card-number mono">CLOUD</span><h3>Cloud Configuration</h3><p>Render supplies the runtime port and environment variables. Database credentials and JWT signing keys stay outside source control. Actuator provides a health endpoint.</p></article>
@@ -285,21 +285,21 @@
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow mono">10 / Development Roadmap</p>
-          <h2>Reporting and Release Verification</h2>
-          <p>The core procurement and receiving workflows are implemented. The next build stage adds live dashboards and reporting, followed by final verification.</p>
+          <h2>Software Quality and Release Preparation</h2>
+          <p>The planned core modules are implemented, including reporting and role-specific dashboards. The project is moving from feature development to maintainability, security and release preparation.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Implemented</h3>
-            <p>Authentication, employee and catalogue management, draft editing and cancellation, approvals, goods receiving, inventory and movement history.</p>
+            <p>Authentication, employee and catalogue management, draft editing and cancellation, approvals, goods receiving, inventory, movement history, live reporting and refined UI.</p>
           </article>
-          <article class="card"><span class="card-number mono">NEXT PRIORITY</span><h3>Next: Reporting and Dashboards</h3>
-            <p>Replace dashboard placeholders with live business metrics and reports for purchase orders, suppliers, deliveries and inventory.</p>
+          <article class="card"><span class="card-number mono">NEXT PRIORITY</span><h3>Next: Architecture and Code Quality</h3>
+            <p>Review domain rules, separation of concerns, duplication, exception handling and maintainability; preserve the verified business functionality.</p>
           </article>
           <article class="card"><span class="card-number mono">PLANNED</span><h3>End-to-End Verification</h3>
-            <p>Complete manual rejection and receipt posting, reconcile stock balances and exercise full role-specific workflows.</p>
+            <p>Complete manual rejection, partial receiving, report filtering and CSV export checks. Review security, performance and observability.</p>
           </article>
           <article class="card"><span class="card-number mono">VERIFICATION</span><h3>Cloud Preview</h3>
-            <p>Deploy and verify the latest feature branches, then confirm login and role permissions in the hosted browser workflow.</p>
+            <p>Verify the latest hosted deployment and session/role workflows, and configure isolated public demo access before making credentials available.</p>
           </article>
         </div>
       </div>
