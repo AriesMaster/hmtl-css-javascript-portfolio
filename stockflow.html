@@ -188,8 +188,8 @@
           <article class="card"><span class="card-number mono">02 — ACCOUNT PROTECTION</span><h3>Prevent Shared Account Lockouts</h3><p>The backend prevents the four reserved demo identities from being reassigned or deactivated. The interface explains this restriction and directs visitors to create a sample employee to test role changes and account activation. Ordinary employee management remains available; the safeguard is intentional, not missing functionality.</p></article>
           <article class="card"><span class="card-number mono">03 — RECOVERY &amp; TRADE-OFFS</span><h3>Non-Destructive Credential Recovery</h3><p>With demo mode enabled, backend startup restores the reserved credentials, roles and active status when necessary, revoking sessions for repaired accounts while preserving orders, suppliers, inventory and unrelated employees. Shared business data can change between visits. Public access must only be enabled on a wholly fictional dataset.</p></article>
         </div>
-        <p class="architecture-note" style="color:var(--muted);margin-top:16px">The demo is opt-in and disabled by default. Backend and frontend implementation checks have passed; hosted activation and end-to-end public login verification are still pending. Credential restoration is not a full business-data reset. This design prioritizes practical recruiter access using the existing hosting infrastructure.</p>
-        <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/public-demo.md">Demo Access &amp; Recovery Design</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">Backend Verification</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46280478808">Frontend Verification</a></div>
+        <p class="architecture-note" style="color:var(--muted);margin-top:16px">The demo is disabled by default in development and is enabled on the hosted sample application. The four public accounts are active and the project owner confirmed each hosted role can sign in. Full hosted workflow acceptance remains pending. Credential restoration is not a full business-data reset. This design prioritizes practical recruiter access using the existing hosting infrastructure.</p>
+        <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/public-demo.md">Demo Access &amp; Recovery Design</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">Backend Verification</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46284427776">Frontend Verification</a></div>
         <div class="architecture" style="margin-top:28px">
           <div class="architecture-flow"><div class="architecture-node"><strong>Angular</strong><small>Reactive forms · Signals · Guards</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>Spring Boot</strong><small>Security · Domain services · REST boundary</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div>
           <p class="architecture-note">Authorization and lifecycle rules are enforced on the API. Receipt creation, order updates, inventory balances and stock movements are committed together or rolled back together.</p>
@@ -203,7 +203,7 @@
         <div class="section-heading">
           <p class="eyebrow mono">07 / Testing and Verification</p>
           <h2>Automated Testing &amp; Verification</h2>
-          <p>On 29 November 2026, the reporting milestone passed Maven verification and the Angular production build, with 132 backend and 145 frontend tests. Flyway V1–V8 passed isolated PostgreSQL integration verification. Later interface and homepage/navigation regression checks passed GitHub Actions.</p>
+          <p>On 29 November 2026, the latest paired CI checkpoint passed 134 backend tests and 150 frontend tests across 24 test files. The local screenshots document 134 backend tests and an earlier 148-test frontend run. Flyway V1–V8 succeeded in hosted PostgreSQL, and the latest Angular production build passed with lazy-loaded feature chunks.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">BACKEND</span><h3>Backend Tests</h3>
@@ -213,9 +213,67 @@
             <p>Vitest covers authentication, guards, catalogue directories, approval actions, receiving quantities, HTTP services, retry behavior, dashboard rendering, date validation, CSV serialization and login navigation recovery.</p>
           </article>
           <article class="card"><span class="card-number mono">VERIFICATION</span><h3>Cloud and Browser Checks</h3>
-            <p>All four role workspaces, full delivery recording and stock/report reconciliation were verified locally. One received order produced one unit of stock and R65.00 in received value; a subsequent pending order was excluded from commitments. Manual rejection, partial receipt, date filters, CSV downloads and hosted acceptance remain to be checked. Latest homepage/header/footer CI passed; its browser check remains pending.</p>
+            <p>All four role workspaces, full delivery recording and stock/report reconciliation were verified locally. One received order produced one unit of stock and R65.00 in received value; a subsequent pending order was excluded from commitments. Manual rejection, partial receipt, date filters, CSV downloads and hosted acceptance remain to be checked. The deployed administrator directory and protected demo identities were visually verified, and all four public logins were confirmed by the project owner.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="engineering-evidence">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow mono">Engineering Evidence / 29 November 2026</p>
+          <h2>Build, Test and Deploy</h2>
+          <p>Reproducible engineering evidence from the actual project. The latest paired CI checkpoint passed 284 automated tests; the earlier local screenshots record 282 across different revisions. Neither total represents a coverage percentage or hosted end-to-end acceptance.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="card-number mono">01 — BACKEND</span><h3>Java Verification</h3><p>Maven clean verify: 134 tests passed, zero failures, errors or skips. The successful CI run packaged the application and uploaded test reports and a JAR in 56 seconds.</p><p><a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">View backend CI evidence</a></p></article>
+          <article class="card"><span class="card-number mono">02 — FRONTEND</span><h3>Angular Verification</h3><p>Latest CI: 150 tests passed in 24 files and a successful production build. The earlier local test screenshot shows 148 tests. The 31-second CI run uploaded the build artifact.</p><p><a href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46284427776">View frontend CI evidence</a></p></article>
+          <article class="card"><span class="card-number mono">03 — BUILD QUALITY</span><h3>Lazy-Loaded Features</h3><p>Latest local production build: 317.81 kB initial raw bundle and 86.18 kB estimated transfer. The component style warning budget is 6 kB, with the original 8 kB hard limit preserved. This threshold adjustment is not a reduction in stylesheet size.</p></article>
+          <article class="card"><span class="card-number mono">04 — DATABASE</span><h3>Schema Versioning and Relationships</h3><p>Eight hosted Flyway migrations succeeded. The database has 13 application tables and the migration history table, including composite keys, employee audit relationships, supplier-specific prices and transactional receipt history.</p><p><a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/database-design.md">Database design and ERD</a></p></article>
+          <article class="card"><span class="card-number mono">05 — CONTAINERS</span><h3>Docker and Testcontainers</h3><p>The backend Docker image and PostgreSQL 17 Alpine image are available locally. Testcontainers integration tests exercise PostgreSQL in isolation; the supplied Docker capture shows Ryuk's cleanup service, not a running PostgreSQL container.</p></article>
+          <article class="card"><span class="card-number mono">06 — CLOUD RELEASE</span><h3>Published Application</h3><p>Render deployed backend b24d6cc and Netlify published frontend 1ab9f57 on 29 November. Supabase stores the shared sample records. The public demo API is enabled and all four role logins are owner-confirmed.</p><p><a href="https://stockflow-management.netlify.app/api/demo/status">Live demo status</a></p></article>
+        </div>
+        <div class="actions"><a class="btn btn-primary" href="https://stockflow-management.netlify.app/login">Open Live Recruiter Demo</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/engineering-evidence.md">Evidence &amp; Recruiter Walkthrough</a></div>
+        <div id="stockflow-evidence-gallery" hidden style="margin-top:32px">
+          <div class="section-heading"><h2>Captured Engineering Evidence</h2><p>Actual project screenshots, with captions explaining the observed result. Select an image to open it at full size.</p></div>
+          <div class="grid" id="stockflow-evidence-grid"></div>
+        </div>
+        <script>
+          (() => {
+            const base = './assets/stockflow-evidence/';
+            const gallery = document.getElementById('stockflow-evidence-gallery');
+            const grid = document.getElementById('stockflow-evidence-grid');
+            fetch(base + 'gallery.json').then(response => {
+              if (!response.ok) return [];
+              return response.json();
+            }).then(items => {
+              if (!Array.isArray(items) || !items.length) return;
+              items.forEach(item => {
+                if (!/^[a-z0-9-]+\.webp$/.test(item.file)) return;
+                const figure = document.createElement('figure');
+                figure.className = 'card';
+                figure.style.margin = '0';
+                const link = document.createElement('a');
+                link.href = base + item.file;
+                const image = document.createElement('img');
+                image.src = link.href;
+                image.alt = item.title;
+                image.loading = 'lazy';
+                image.style.cssText = 'width:100%;height:auto;border-radius:6px;display:block;margin-bottom:12px';
+                link.append(image);
+                const title = document.createElement('h3');
+                title.textContent = item.title;
+                const caption = document.createElement('figcaption');
+                caption.textContent = item.caption;
+                figure.append(link,title,caption);
+                image.addEventListener('error', () => figure.remove());
+                grid.append(figure);
+              });
+              gallery.hidden = grid.children.length === 0;
+            }).catch(() => {});
+          })();
+        </script>
       </div>
     </section>
 
@@ -311,7 +369,7 @@
             <p>Complete manual rejection, partial receiving, report filtering and CSV export checks. Review security, performance and observability.</p>
           </article>
           <article class="card"><span class="card-number mono">VERIFICATION</span><h3>Cloud Preview</h3>
-            <p>Verify the latest hosted deployment and session/role workflows, confirm the hosted dataset is wholly fictional, and enable and test the optional public demo before advertising it.</p>
+            <p>The current Render and Netlify deployments are live; all four public demo logins are owner-confirmed. Next, complete hosted workflow acceptance, review security, and promote a stable release.</p>
           </article>
         </div>
       </div>

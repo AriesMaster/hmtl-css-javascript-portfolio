@@ -88,7 +88,7 @@ A deployed, fully connected dental practice management portfolio application usi
 
 #### StockFlow — Stock and Purchase Order Management (In Development)
 
-StockFlow is a full-stack procurement and inventory application built with Angular and Java 21 / Spring Boot. It implements supplier-specific catalogues, purchase orders, independent approval, transactional goods receiving, stock movement history and live role-specific dashboards and CSV reporting. On 29 November 2026, the reporting milestone passed 132 backend and 145 frontend tests. All four role workspaces and a full receipt-to-inventory workflow were verified locally. Subsequent UI, homepage and navigation improvements passed CI. Production hardening, remaining acceptance tests and safe public demo access are next.
+StockFlow is a full-stack procurement and inventory application built with Angular and Java 21 / Spring Boot. It implements supplier-specific catalogues, purchase orders, independent approval, transactional goods receiving, stock movement history and live role-specific dashboards and CSV reporting. On 29 November 2026, the reporting milestone passed 132 backend and 145 frontend tests. All four role workspaces and a full receipt-to-inventory workflow were verified locally. Subsequent UI, homepage and navigation improvements passed CI. The public demo is enabled with four protected role accounts, and all four hosted logins are owner-confirmed. Production hardening and complete hosted workflow acceptance remain next.
 
 [StockFlow case study](https://thabo.netlify.app/stockflow.html) · [Live preview](https://stockflow-management.netlify.app/) · [Frontend](https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/feature/auth-ui) · [Backend](https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/feature/auth-persistence) · [Engineering Documentation](https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/feature/auth-persistence/docs) · [Database Design](https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/database-design.md) · [API Contract](https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/api-contract.md)
 
@@ -222,3 +222,9 @@ Software Developer | Full-Stack Development | Data & Analytics
 Copyright © 2026 Thabo Mavundza.
 
 All rights reserved unless a separate license is added to this repository.
+
+## StockFlow recruiter evidence — 29 November 2026
+
+[Live demo](https://stockflow-management.netlify.app/login) · [Case study](https://thabo.netlify.app/stockflow.html#engineering-evidence) · [Engineering evidence and walkthrough](https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/engineering-evidence.md)
+
+Latest successful paired CI: 134 backend and 150 frontend tests (284 total); earlier local screenshots show 134 and 148. Flyway V1–V8 succeeded; Render and Netlify deployments are published. The case study highlights the real demo account protections, non-destructive credential recovery, testing, containerization and database design. Gallery assets are prepared separately; the gallery displays once the assets/stockflow-evidence directory is published. Remaining: application gallery, full hosted acceptance, architecture, security, performance and observability.
