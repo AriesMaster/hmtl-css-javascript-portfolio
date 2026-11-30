@@ -1267,3 +1267,8 @@ footer {
   #lifecycle .lifecycle-step { gap: .8rem; grid-template-columns: 2.5rem minmax(0,1fr); }
   #lifecycle .lifecycle-number { width: 2.5rem; height: 2.5rem; }
 }
+
+/* Skill evidence links retain the existing typography and colours. */
+#experience a.skill-evidence { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.2em; }
+#experience a.skill-evidence:hover, #experience a.skill-evidence:focus-visible { text-decoration-style: solid; }
+#experience .skill-evidence-note { text-align: center; font-size: 0.85rem; margin: 0.4rem 0; }
