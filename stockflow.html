@@ -116,7 +116,7 @@
           <article class="card"><span class="card-number mono">03 — APPROVER</span><h3>Approver</h3><p>Approve or reject pending submissions made by another employee. Rejection requires a reason.</p></article>
           <article class="card"><span class="card-number mono">04 — WAREHOUSE</span><h3>Warehouse Officer</h3><p>Record actual delivered quantities, inspect receipt history and monitor inventory balances.</p></article>
         </div>
-        <p class="architecture-note" style="color:var(--muted)">Every active role can read suppliers, products, offers, orders, inventory and business reports. Spring Security checks permissions on each request; self-approval is forbidden.</p>
+        <p class="architecture-note cs-muted">Every active role can read suppliers, products, offers, orders, inventory and business reports. Spring Security checks permissions on each request; self-approval is forbidden.</p>
       </div>
     </section>
 
@@ -163,7 +163,7 @@
             <p>The API validates the supplier and offers, then stores the product name and unit-price snapshots. The order directory supports status filtering and detail views.</p>
           </article>
         </div>
-        <p class="architecture-note" style="color:var(--muted)">After saving a draft, the buyer submits it for review. A different authorized employee approves or rejects it. If 12 of 20 units arrive, receipt processing records 12 units in inventory and leaves 8 outstanding. Retrying the same receipt key and payload returns the original receipt without counting stock twice.</p>
+        <p class="architecture-note cs-muted">After saving a draft, the buyer submits it for review. A different authorized employee approves or rejects it. If 12 of 20 units arrive, receipt processing records 12 units in inventory and leaves 8 outstanding. Retrying the same receipt key and payload returns the original receipt without counting stock twice.</p>
         <div class="actions">
           <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/src/main/java/com/stockpurchaseorder/backend/purchaseorder/domain/PurchaseOrder.java">View Domain Rules</a>
           <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/src/test/java/com/stockpurchaseorder/backend/purchaseorder/domain/PurchaseOrderTest.java">View JUnit Tests</a>
@@ -180,7 +180,7 @@
           <article class="card"><span class="card-number mono">02 — SESSIONS</span><h3>JWT &amp; Session Lifecycle</h3><p>Signed 15-minute access tokens, seven-day sessions and SHA-256 refresh-token digests. Transactional rotation uses a pessimistic session lock and revokes a session on detected reuse. PostgreSQL concurrency tests verify refresh rotation and replay handling.</p></article>
           <article class="card"><span class="card-number mono">03 — AUTHORIZATION</span><h3>Angular Security Boundary</h3><p>Signals keep access tokens in memory. The interceptor restricts token attachment to API paths; guards control navigation. The backend enforces employee, supplier, product and catalogue roles. All active roles can read orders and inventory. Purchasing roles manage drafts, approval roles decide another employee’s submission, and warehouse roles record receipts.</p></article>
         </div>
-        <div class="section-heading" style="margin-top:32px">
+        <div class="section-heading cs-mt-32">
           <p class="eyebrow mono">Public Demo / Engineering Trade-offs</p>
           <h2>Interactive Access Without Account Lockouts</h2>
           <p>The optional portfolio demo uses the real authentication system and four shared role accounts, rather than a read-only simulation. Visitors can explore the purchasing lifecycle, manage sample records and test employee administration with fictional details.</p>
@@ -190,9 +190,9 @@
           <article class="card"><span class="card-number mono">02 — ACCOUNT PROTECTION</span><h3>Prevent Shared Account Lockouts</h3><p>The backend prevents the four reserved demo identities from being reassigned or deactivated. The interface explains this restriction and directs visitors to create a sample employee to test role changes and account activation. Ordinary employee management remains available; the safeguard is intentional, not missing functionality.</p></article>
           <article class="card"><span class="card-number mono">03 — RECOVERY &amp; TRADE-OFFS</span><h3>Non-Destructive Credential Recovery</h3><p>With demo mode enabled, backend startup restores the reserved credentials, roles and active status when necessary, revoking sessions for repaired accounts while preserving orders, suppliers, inventory and unrelated employees. Shared business data can change between visits. Public access must only be enabled on a wholly fictional dataset.</p></article>
         </div>
-        <p class="architecture-note" style="color:var(--muted);margin-top:16px">The demo is disabled by default in development and is enabled on the hosted sample application. The four public accounts are active and the project owner confirmed each hosted role can sign in. Full hosted workflow acceptance remains pending. Credential restoration is not a full business-data reset. This design prioritizes practical recruiter access using the existing hosting infrastructure.</p>
+        <p class="architecture-note cs-muted-note">The demo is disabled by default in development and is enabled on the hosted sample application. The four public accounts are active and the project owner confirmed each hosted role can sign in. Full hosted workflow acceptance remains pending. Credential restoration is not a full business-data reset. This design prioritizes practical recruiter access using the existing hosting infrastructure.</p>
         <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/public-demo.md">Demo Access &amp; Recovery Design</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">Backend Verification</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46284427776">Frontend Verification</a></div>
-        <div class="architecture" style="margin-top:28px">
+        <div class="architecture cs-mt-28">
           <div class="architecture-flow"><div class="architecture-node"><strong>Angular</strong><small>Reactive forms · Signals · Guards</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>Spring Boot</strong><small>Security · Domain services · REST boundary</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div>
           <p class="architecture-note">Authorization and lifecycle rules are enforced on the API. Receipt creation, order updates, inventory balances and stock movements are committed together or rolled back together.</p>
         </div>
@@ -237,7 +237,7 @@
           <article class="card"><span class="card-number mono">06 — CLOUD RELEASE</span><h3>Published Application</h3><p>Render deployed backend b24d6cc and Netlify published frontend 1ab9f57 on 29 November. Supabase stores the shared sample records. The public demo API is enabled and all four role logins are owner-confirmed.</p><p><a href="https://stockflow-management.netlify.app/api/demo/status">Live demo status</a></p></article>
         </div>
         <div class="actions"><a class="btn btn-primary" href="https://stockflow-management.netlify.app/login">Open Live Recruiter Demo</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/engineering-evidence.md">Evidence &amp; Recruiter Walkthrough</a></div>
-        <div id="stockflow-evidence-gallery" hidden style="margin-top:32px">
+        <div id="stockflow-evidence-gallery" hidden class="cs-mt-32">
           <div class="section-heading"><h2>Captured Engineering Evidence</h2><p>Actual project screenshots, with captions explaining the observed result. Select an image to open it at full size.</p></div>
           <div class="grid" id="stockflow-evidence-grid"></div>
         </div>
@@ -282,7 +282,7 @@
     <section class="section" id="deployment">
       <div class="container">
         <div class="section-heading"><p class="eyebrow mono">08 / DevOps &amp; Cloud Infrastructure</p><h2>From Source Code to Cloud Container</h2><p>Multi-stage Docker packaging separates the Maven build from the Java runtime. GitHub Actions verifies changes independently of image packaging.</p></div>
-        <div class="architecture" style="margin-bottom:24px"><div class="architecture-flow" ><div class="architecture-node" style="min-width:0"><strong>GitHub repository</strong><small>Java source · Dockerfile</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Render build server</strong><small>Maven · JDK 21 · Docker image</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Render cloud container</strong><small>JRE 21 · Spring Boot REST API</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node" style="min-width:0"><strong>Supabase PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div><p class="architecture-note">Render health and the Netlify CSRF proxy response were verified on 26 November 2026. Local reporting tests and builds succeeded on 29 November; subsequent frontend refinements passed CI. The latest hosted deployment and complete cloud browser workflows remain unverified.</p></div>
+        <div class="architecture cs-mb-24"><div class="architecture-flow" ><div class="architecture-node cs-min-width-0"><strong>GitHub repository</strong><small>Java source · Dockerfile</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node cs-min-width-0"><strong>Render build server</strong><small>Maven · JDK 21 · Docker image</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node cs-min-width-0"><strong>Render cloud container</strong><small>JRE 21 · Spring Boot REST API</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node cs-min-width-0"><strong>Supabase PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div><p class="architecture-note">Render health and the Netlify CSRF proxy response were verified on 26 November 2026. Local reporting tests and builds succeeded on 29 November; subsequent frontend refinements passed CI. The latest hosted deployment and complete cloud browser workflows remain unverified.</p></div>
         <div class="grid">
           <article class="card"><span class="card-number mono">DOCKER</span><h3>Containerization</h3><p>Java 21 JDK build stage, executable Spring Boot JAR, Java 21 JRE runtime and non-root container user. Docker Desktop with WSL 2 supports local development.</p></article>
           <article class="card"><span class="card-number mono">CLOUD</span><h3>Cloud Configuration</h3><p>Render supplies the runtime port and environment variables. Database credentials and JWT signing keys stay outside source control. Actuator provides a health endpoint.</p></article>
@@ -384,7 +384,7 @@
           <p class="eyebrow mono">Explore the Project</p>
           <h2>Source Code &amp; Live Application</h2>
           <p>Explore the Angular frontend, Spring Boot backend and deployed application.</p>
-          <div class="actions" style="justify-content:center">
+          <div class="actions cs-justify-center">
             <a class="btn btn-primary" href="https://stockflow-management.netlify.app/">Live Demo</a>
             <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/main">Frontend GitHub</a>
             <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main">Backend GitHub</a>
@@ -406,7 +406,7 @@
         Built as part of my software development portfolio.
       </p>
 
-      <p style="margin-top: 8px;">
+      <p class="cs-mt-8">
 
         <a href="index.html">Portfolio</a>
 
