@@ -1,0 +1,25 @@
+name: Portfolio CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'refactor/**']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install validation tools
+        run: npm install --no-save --package-lock=false html-validate@9 stylelint@16
+      - name: Check JavaScript syntax
+        run: node --check script.js
+      - name: Validate HTML
+        run: npx html-validate --config .htmlvalidate.json '*.html'
+      - name: Validate CSS syntax
+        run: npx stylelint 'css/**/*.css' --config .stylelintrc.json
+      - name: Check local links and assets
+        run: python3 scripts/check_links.py
