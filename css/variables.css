@@ -1,0 +1,14 @@
+
+/* ==========================================
+   ROOT VARIABLES
+========================================== */
+
+:root {
+  --primary-color: #111;
+  --background-color: #ffffff;
+  --text-color: #111;
+  --card-bg: #ffffff;
+  --border-color: #e5e5e5;
+  --accent: #3b82f6;
+}
+
