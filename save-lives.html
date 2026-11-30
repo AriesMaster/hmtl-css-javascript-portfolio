@@ -1,10 +1,188 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Save Lives academic Oracle SQL and PL/SQL database engineering case study."><title>Save Lives | Database Engineering Case Study</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="brightsmile.css"></head>
-<body><header class="navbar"><nav class="container nav-inner" aria-label="Project navigation"><a href="index.html" class="brand">&lt;Thabo /&gt;</a><div class="nav-links"><a href="index.html#projects">Portfolio</a><a href="#overview">Overview</a><a href="#design">Database Design</a><a href="#erd">ERD</a><a href="#implementation">Oracle SQL</a><a href="#evidence">Documentation</a></div></nav></header><main>
-<section class="hero"><div class="container"><p class="eyebrow mono">Academic Database Engineering Case Study</p><h1>Save <span>Lives</span></h1><p class="hero-description">Blood Bank Database System — North-West University — Advanced Databases module. Independently configured an Oracle database environment and executed the database implementation and query scripts. Translating business requirements into conceptual, logical and physical relational database designs using Oracle SQL and PL/SQL.</p><div class="tech-tags"><span class="tag">Oracle SQL</span><span class="tag">PL/SQL</span><span class="tag">RDBMS</span><span class="tag">ER Modelling</span><span class="tag">Database Design</span><span class="tag">SDLC</span></div><div class="actions"><a class="btn btn-primary" href="assets/1795990024081.pdf" target="_blank" rel="noopener noreferrer">View Technical Documentation (PDF) ↗</a><a class="btn btn-outline" href="#design">Explore Database Design</a></div></div></section>
-<section class="section" id="overview"><div class="container"><div class="section-heading"><p class="eyebrow mono">01 / Project Overview</p><h2>From Business Requirements to Database Design</h2><p>An academic project modelling a regional blood bank in Midrand, Gauteng. The scenario replaces manual records with a relational database to support donor records, blood inventory and hospital requests.</p></div><div class="grid"><article class="card"><span class="card-number mono">01</span><h3>Business analysis</h3><p>Identified inefficient manual record keeping, limited budget and time-sensitive inventory.</p></article><article class="card"><span class="card-number mono">02</span><h3>Scope</h3><p>Donors, employees, blood bags, inventory, hospital requests and blood bank details; financial management was excluded.</p></article><article class="card"><span class="card-number mono">03</span><h3>Requirements</h3><p>Documented data requirements, operational policies and reporting needs before designing the schema.</p></article></div></div></section>
-<section class="section" id="design"><div class="container"><div class="section-heading"><p class="eyebrow mono">02 / Database Design</p><h2>Conceptual, Logical and Physical Design</h2><p>The original documentation traces business rules into an ER diagram, relational schema and Oracle implementation.</p></div><div class="grid"><article class="card"><span class="card-number mono">01</span><h3>Conceptual design</h3><p>Identified six entities and their relationships. The original ER diagram is on page 10 of the PDF.</p></article><article class="card"><span class="card-number mono">02</span><h3>Logical design</h3><p>Defined DONOR, EMPLOYEE, HOSPITAL_REQUESTS, BLOOD_BAG, BLOOD_INVENTORY and BLOOD_BANK with primary and foreign keys.</p></article><article class="card"><span class="card-number mono">03</span><h3>Physical design</h3><p>Created Oracle tables, relational constraints, views and sample records. The SQL source is included on pages 22–28.</p></article></div><div class="actions"><a class="btn btn-primary" href="assets/1795990024081.pdf#page=10" target="_blank" rel="noopener noreferrer">View Original ER Diagram (PDF) ↗</a></div></div></section>
-<section class="section" id="erd"><div class="container"><div class="section-heading"><p class="eyebrow mono">Database Design / ERD</p><h2>Entity Relationship Diagram</h2><p>Recreated from the original Advanced Databases Oracle CREATE TABLE scripts (PDF pages 22–23). The implemented schema is shown rather than the conceptual sketch where the two differ.</p></div><div class="card" style="padding:16px"><div tabindex="0" role="region" aria-label="Scrollable database diagram" style="overflow-x:auto"><img src="assets/save-lives-erd.svg" alt="Six Oracle database tables with attributes, data types, primary and foreign keys" style="display:block;width:100%;min-width:1000px;height:auto"></div><p style="margin-top:12px">On smaller screens, scroll horizontally or open the diagram separately to zoom. PK = primary key; FK = foreign key.</p><div class="actions"><a class="btn btn-primary" href="assets/save-lives-erd.svg" target="_blank" rel="noopener noreferrer">Open Full Diagram ↗</a><a class="btn btn-outline" href="assets/1795990024081.pdf#page=10" target="_blank" rel="noopener noreferrer">Original ER Diagram (PDF) ↗</a></div></div><div class="card" style="margin-top:24px"><h3>Foreign Key Relationships</h3><p>Each child foreign key permits zero or one referenced parent because the original DDL does not declare it NOT NULL. Each parent may have zero or many children because the foreign keys are not unique.</p><ul><li><strong>DONOR</strong> → BLOOD_BAG (Donor_ID)</li><li><strong>BLOOD_BAG</strong> → BLOOD_INVENTORY (Blood_ID)</li><li><strong>EMPLOYEE</strong> → BLOOD_INVENTORY (Emp_ID)</li><li><strong>HOSPITAL_REQUESTS</strong> → BLOOD_BANK (Hospital_ID)</li><li><strong>EMPLOYEE</strong> → BLOOD_BANK (Emp_ID)</li><li><strong>DONOR</strong> → BLOOD_BANK (Donor_ID)</li><li><strong>BLOOD_INVENTORY</strong> → BLOOD_BANK (Inventory_ID)</li></ul><p>The original conceptual sketch includes differences such as donor Age and repeated employee First_Name fields; these are not columns in the implemented Oracle schema.</p></div></div></section><section class="section" id="implementation"><div class="container"><div class="section-heading"><p class="eyebrow mono">03 / Oracle Implementation</p><h2>SQL and PL/SQL</h2><p>I independently set up the Oracle database environment, executed the schema creation and data population scripts, and ran SQL queries to inspect the results. The database script demonstrates Oracle-specific syntax and relational query techniques.</p></div><div class="grid"><article class="card"><span class="card-number mono">01</span><h3>Oracle SQL</h3><p>VARCHAR2, TO_DATE, ROWNUM, SYSDATE, MONTHS_BETWEEN and TRUNC.</p></article><article class="card"><span class="card-number mono">02</span><h3>PL/SQL</h3><p>Anonymous blocks, conditional schema cleanup, EXECUTE IMMEDIATE and DBMS_OUTPUT.</p></article><article class="card"><span class="card-number mono">03</span><h3>Reporting</h3><p>Views, joins, subqueries, grouping, aggregation and filtering support donor and inventory reporting.</p></article></div></div></section>
-<section class="section" id="evidence"><div class="container"><div class="section-heading"><p class="eyebrow mono">04 / Technical Evidence</p><h2>Documentation and Query Results</h2><p>The 28-page academic report includes requirements, business rules, ER modelling, SQL source and screenshots of query execution.</p></div><div class="grid"><article class="card"><span class="card-number mono">01</span><h3>Requirements</h3><p>Pages 4–8: operational analysis, scope and business rules.</p></article><article class="card"><span class="card-number mono">02</span><h3>Database model</h3><p>Pages 10–15: ER diagram, logical schema and database objects.</p></article><article class="card"><span class="card-number mono">03</span><h3>SQL evidence</h3><p>Pages 16–28: query scenarios, output screenshots and Oracle scripts.</p></article></div><div class="actions"><a class="btn btn-primary" href="assets/1795990024081.pdf" target="_blank" rel="noopener noreferrer">Open Full Technical Documentation (PDF) ↗</a></div></div></section>
-<section class="section" id="roadmap"><div class="container"><div class="section-heading"><p class="eyebrow mono">05 / Engineering Reflection</p><h2>Future Improvements</h2><p>This is an academic database case study, not a deployed clinical system. Modernisation is planned separately.</p></div><div class="grid"><article class="card"><span class="card-number mono">01</span><h3>Data integrity</h3><p>Reconcile sample data with documented policies, support full ABO/Rh values and enforce appropriate constraints.</p></article><article class="card"><span class="card-number mono">02</span><h3>Inventory modelling</h3><p>Separate hospital identities from requests and improve individual blood-unit traceability and stock consistency.</p></article><article class="card"><span class="card-number mono">03</span><h3>Production readiness</h3><p>Validate clinical requirements with qualified stakeholders and introduce privacy controls, transactions, audit trails and automated tests.</p></article></div></div></section>
-</main><footer class="section"><div class="container"><a class="btn btn-outline" href="index.html#projects">Back to Projects</a></div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Save Lives academic Oracle SQL and PL/SQL database engineering case study.">
+<title>Save Lives | Database Engineering Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages/case-study.css">
+</head>
+<body>
+<header class="navbar">
+<nav class="container nav-inner" aria-label="Project navigation"><a href="index.html" class="brand">&lt;Thabo /&gt;</a>
+<div class="nav-links"><a href="index.html#projects">Portfolio</a><a href="#overview">Overview</a><a href="#design">Database Design</a><a href="#erd">ERD</a><a href="#implementation">Oracle SQL</a><a href="#evidence">Documentation</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="container">
+<p class="eyebrow mono">Academic Database Engineering Case Study</p>
+<h1>Save <span>Lives</span>
+</h1>
+<p class="hero-description">Blood Bank Database System — North-West University — Advanced Databases module. Independently configured an Oracle database environment and executed the database implementation and query scripts. Translating business requirements into conceptual, logical and physical relational database designs using Oracle SQL and PL/SQL.</p>
+<div class="tech-tags"><span class="tag">Oracle SQL</span><span class="tag">PL/SQL</span><span class="tag">RDBMS</span><span class="tag">ER Modelling</span><span class="tag">Database Design</span><span class="tag">SDLC</span>
+</div>
+<div class="actions"><a class="btn btn-primary" href="assets/1795990024081.pdf" target="_blank" rel="noopener noreferrer">View Technical Documentation (PDF) ↗</a><a class="btn btn-outline" href="#design">Explore Database Design</a>
+</div>
+</div>
+</section>
+<section class="section" id="overview">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow mono">01 / Project Overview</p>
+<h2>From Business Requirements to Database Design</h2>
+<p>An academic project modelling a regional blood bank in Midrand, Gauteng. The scenario replaces manual records with a relational database to support donor records, blood inventory and hospital requests.</p>
+</div>
+<div class="grid">
+<article class="card"><span class="card-number mono">01</span>
+<h3>Business analysis</h3>
+<p>Identified inefficient manual record keeping, limited budget and time-sensitive inventory.</p>
+</article>
+<article class="card"><span class="card-number mono">02</span>
+<h3>Scope</h3>
+<p>Donors, employees, blood bags, inventory, hospital requests and blood bank details; financial management was excluded.</p>
+</article>
+<article class="card"><span class="card-number mono">03</span>
+<h3>Requirements</h3>
+<p>Documented data requirements, operational policies and reporting needs before designing the schema.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="design">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow mono">02 / Database Design</p>
+<h2>Conceptual, Logical and Physical Design</h2>
+<p>The original documentation traces business rules into an ER diagram, relational schema and Oracle implementation.</p>
+</div>
+<div class="grid">
+<article class="card"><span class="card-number mono">01</span>
+<h3>Conceptual design</h3>
+<p>Identified six entities and their relationships. The original ER diagram is on page 10 of the PDF.</p>
+</article>
+<article class="card"><span class="card-number mono">02</span>
+<h3>Logical design</h3>
+<p>Defined DONOR, EMPLOYEE, HOSPITAL_REQUESTS, BLOOD_BAG, BLOOD_INVENTORY and BLOOD_BANK with primary and foreign keys.</p>
+</article>
+<article class="card"><span class="card-number mono">03</span>
+<h3>Physical design</h3>
+<p>Created Oracle tables, relational constraints, views and sample records. The SQL source is included on pages 22–28.</p>
+</article>
+</div>
+<div class="actions"><a class="btn btn-primary" href="assets/1795990024081.pdf#page=10" target="_blank" rel="noopener noreferrer">View Original ER Diagram (PDF) ↗</a>
+</div>
+</div>
+</section>
+<section class="section" id="erd">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow mono">Database Design / ERD</p>
+<h2>Entity Relationship Diagram</h2>
+<p>Recreated from the original Advanced Databases Oracle CREATE TABLE scripts (PDF pages 22–23). The implemented schema is shown rather than the conceptual sketch where the two differ.</p>
+</div>
+<div class="card cs-padding-16">
+<div tabindex="0" role="region" aria-label="Scrollable database diagram" class="cs-scroll-x"><img src="assets/save-lives-erd.svg" alt="Six Oracle database tables with attributes, data types, primary and foreign keys" class="cs-erd-image">
+</div>
+<p class="cs-mt-12">On smaller screens, scroll horizontally or open the diagram separately to zoom. PK = primary key; FK = foreign key.</p>
+<div class="actions"><a class="btn btn-primary" href="assets/save-lives-erd.svg" target="_blank" rel="noopener noreferrer">Open Full Diagram ↗</a><a class="btn btn-outline" href="assets/1795990024081.pdf#page=10" target="_blank" rel="noopener noreferrer">Original ER Diagram (PDF) ↗</a>
+</div>
+</div>
+<div class="card cs-mt-24">
+<h3>Foreign Key Relationships</h3>
+<p>Each child foreign key permits zero or one referenced parent because the original DDL does not declare it NOT NULL. Each parent may have zero or many children because the foreign keys are not unique.</p>
+<ul>
+<li><strong>DONOR</strong> → BLOOD_BAG (Donor_ID)</li>
+<li><strong>BLOOD_BAG</strong> → BLOOD_INVENTORY (Blood_ID)</li>
+<li><strong>EMPLOYEE</strong> → BLOOD_INVENTORY (Emp_ID)</li>
+<li><strong>HOSPITAL_REQUESTS</strong> → BLOOD_BANK (Hospital_ID)</li>
+<li><strong>EMPLOYEE</strong> → BLOOD_BANK (Emp_ID)</li>
+<li><strong>DONOR</strong> → BLOOD_BANK (Donor_ID)</li>
+<li><strong>BLOOD_INVENTORY</strong> → BLOOD_BANK (Inventory_ID)</li>
+</ul>
+<p>The original conceptual sketch includes differences such as donor Age and repeated employee First_Name fields; these are not columns in the implemented Oracle schema.</p>
+</div>
+</div>
+</section>
+<section class="section" id="implementation">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow mono">03 / Oracle Implementation</p>
+<h2>SQL and PL/SQL</h2>
+<p>I independently set up the Oracle database environment, executed the schema creation and data population scripts, and ran SQL queries to inspect the results. The database script demonstrates Oracle-specific syntax and relational query techniques.</p>
+</div>
+<div class="grid">
+<article class="card"><span class="card-number mono">01</span>
+<h3>Oracle SQL</h3>
+<p>VARCHAR2, TO_DATE, ROWNUM, SYSDATE, MONTHS_BETWEEN and TRUNC.</p>
+</article>
+<article class="card"><span class="card-number mono">02</span>
+<h3>PL/SQL</h3>
+<p>Anonymous blocks, conditional schema cleanup, EXECUTE IMMEDIATE and DBMS_OUTPUT.</p>
+</article>
+<article class="card"><span class="card-number mono">03</span>
+<h3>Reporting</h3>
+<p>Views, joins, subqueries, grouping, aggregation and filtering support donor and inventory reporting.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="evidence">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow mono">04 / Technical Evidence</p>
+<h2>Documentation and Query Results</h2>
+<p>The 28-page academic report includes requirements, business rules, ER modelling, SQL source and screenshots of query execution.</p>
+</div>
+<div class="grid">
+<article class="card"><span class="card-number mono">01</span>
+<h3>Requirements</h3>
+<p>Pages 4–8: operational analysis, scope and business rules.</p>
+</article>
+<article class="card"><span class="card-number mono">02</span>
+<h3>Database model</h3>
+<p>Pages 10–15: ER diagram, logical schema and database objects.</p>
+</article>
+<article class="card"><span class="card-number mono">03</span>
+<h3>SQL evidence</h3>
+<p>Pages 16–28: query scenarios, output screenshots and Oracle scripts.</p>
+</article>
+</div>
+<div class="actions"><a class="btn btn-primary" href="assets/1795990024081.pdf" target="_blank" rel="noopener noreferrer">Open Full Technical Documentation (PDF) ↗</a>
+</div>
+</div>
+</section>
+<section class="section" id="roadmap">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow mono">05 / Engineering Reflection</p>
+<h2>Future Improvements</h2>
+<p>This is an academic database case study, not a deployed clinical system. Modernisation is planned separately.</p>
+</div>
+<div class="grid">
+<article class="card"><span class="card-number mono">01</span>
+<h3>Data integrity</h3>
+<p>Reconcile sample data with documented policies, support full ABO/Rh values and enforce appropriate constraints.</p>
+</article>
+<article class="card"><span class="card-number mono">02</span>
+<h3>Inventory modelling</h3>
+<p>Separate hospital identities from requests and improve individual blood-unit traceability and stock consistency.</p>
+</article>
+<article class="card"><span class="card-number mono">03</span>
+<h3>Production readiness</h3>
+<p>Validate clinical requirements with qualified stakeholders and introduce privacy controls, transactions, audit trails and automated tests.</p>
+</article>
+</div>
+</div>
+</section>
+</main>
+<footer class="section">
+<div class="container"><a class="btn btn-outline" href="index.html#projects">Back to Projects</a>
+</div>
+</footer>
+</body>
+</html>

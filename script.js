@@ -2,6 +2,7 @@
 function toggleMenu() {
     const menu = document.querySelector(".menu-links");
     const icon = document.querySelector(".hamburger-icon");
+    if (!menu || !icon) return;
     const isOpen = menu.classList.toggle("open");
     icon.classList.toggle("open");
     icon.setAttribute('aria-expanded', isOpen);
@@ -10,9 +11,12 @@ function toggleMenu() {
 // Ensure the hamburger icon is keyboard-accessible
 const icon = document.querySelector(".hamburger-icon");
 if (icon) {
+    icon.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.menu-links a').forEach(link => link.addEventListener('click', toggleMenu));
     icon.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
-            toggleMenu();
+            e.preventDefault();
+            if (!e.repeat) toggleMenu();
         }
     });
 }
