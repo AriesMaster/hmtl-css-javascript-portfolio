@@ -72,10 +72,10 @@
         <div class="actions">
           <a class="btn btn-primary" href="https://stockflow-management.netlify.app/">Live Demo</a>
           <a class="btn btn-outline" href="#workflow">Explore the Workflow</a>
-          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/feature/auth-ui">Frontend Source</a>
-          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/feature/auth-persistence">Backend Source</a>
+          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/main">Frontend Source</a>
+          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main">Backend Source</a>
           <a class="btn btn-outline" href="#documentation">Technical Documentation</a>
-          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/database-design.md">Database Design &amp; ERD</a>
+          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/database-design.md">Database Design &amp; ERD</a>
         </div>
       </div>
     </section>
@@ -163,9 +163,9 @@
         </div>
         <p class="architecture-note" style="color:var(--muted)">After saving a draft, the buyer submits it for review. A different authorized employee approves or rejects it. If 12 of 20 units arrive, receipt processing records 12 units in inventory and leaves 8 outstanding. Retrying the same receipt key and payload returns the original receipt without counting stock twice.</p>
         <div class="actions">
-          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/src/main/java/com/stockpurchaseorder/backend/purchaseorder/domain/PurchaseOrder.java">View Domain Rules</a>
-          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/src/test/java/com/stockpurchaseorder/backend/purchaseorder/domain/PurchaseOrderTest.java">View JUnit Tests</a>
-          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/feature/auth-ui/src/app/features/purchase-orders">View Purchase Order UI</a>
+          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/src/main/java/com/stockpurchaseorder/backend/purchaseorder/domain/PurchaseOrder.java">View Domain Rules</a>
+          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/src/test/java/com/stockpurchaseorder/backend/purchaseorder/domain/PurchaseOrderTest.java">View JUnit Tests</a>
+          <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/main/src/app/features/purchase-orders">View Purchase Order UI</a>
         </div>
       </div>
     </section>
@@ -189,12 +189,12 @@
           <article class="card"><span class="card-number mono">03 — RECOVERY &amp; TRADE-OFFS</span><h3>Non-Destructive Credential Recovery</h3><p>With demo mode enabled, backend startup restores the reserved credentials, roles and active status when necessary, revoking sessions for repaired accounts while preserving orders, suppliers, inventory and unrelated employees. Shared business data can change between visits. Public access must only be enabled on a wholly fictional dataset.</p></article>
         </div>
         <p class="architecture-note" style="color:var(--muted);margin-top:16px">The demo is disabled by default in development and is enabled on the hosted sample application. The four public accounts are active and the project owner confirmed each hosted role can sign in. Full hosted workflow acceptance remains pending. Credential restoration is not a full business-data reset. This design prioritizes practical recruiter access using the existing hosting infrastructure.</p>
-        <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/public-demo.md">Demo Access &amp; Recovery Design</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">Backend Verification</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46284427776">Frontend Verification</a></div>
+        <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/public-demo.md">Demo Access &amp; Recovery Design</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">Backend Verification</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46284427776">Frontend Verification</a></div>
         <div class="architecture" style="margin-top:28px">
           <div class="architecture-flow"><div class="architecture-node"><strong>Angular</strong><small>Reactive forms · Signals · Guards</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>Spring Boot</strong><small>Security · Domain services · REST boundary</small></div><span class="architecture-arrow" aria-hidden="true">→</span><div class="architecture-node"><strong>PostgreSQL</strong><small>JPA · Hibernate · Flyway</small></div></div>
           <p class="architecture-note">Authorization and lifecycle rules are enforced on the API. Receipt creation, order updates, inventory balances and stock movements are committed together or rolled back together.</p>
         </div>
-        <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/feature/auth-persistence">Spring Boot source</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/feature/auth-ui">Angular source</a></div>
+        <div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main">Spring Boot source</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/main">Angular source</a></div>
       </div>
     </section>
 
@@ -230,11 +230,11 @@
           <article class="card"><span class="card-number mono">01 — BACKEND</span><h3>Java Verification</h3><p>Maven clean verify: 134 tests passed, zero failures, errors or skips. The successful CI run packaged the application and uploaded test reports and a JAR in 56 seconds.</p><p><a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions/runs/46280402993">View backend CI evidence</a></p></article>
           <article class="card"><span class="card-number mono">02 — FRONTEND</span><h3>Angular Verification</h3><p>Latest CI: 150 tests passed in 24 files and a successful production build. The earlier local test screenshot shows 148 tests. The 31-second CI run uploaded the build artifact.</p><p><a href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/actions/runs/46284427776">View frontend CI evidence</a></p></article>
           <article class="card"><span class="card-number mono">03 — BUILD QUALITY</span><h3>Lazy-Loaded Features</h3><p>Latest local production build: 317.81 kB initial raw bundle and 86.18 kB estimated transfer. The component style warning budget is 6 kB, with the original 8 kB hard limit preserved. This threshold adjustment is not a reduction in stylesheet size.</p></article>
-          <article class="card"><span class="card-number mono">04 — DATABASE</span><h3>Schema Versioning and Relationships</h3><p>Eight hosted Flyway migrations succeeded. The database has 13 application tables and the migration history table, including composite keys, employee audit relationships, supplier-specific prices and transactional receipt history.</p><p><a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/database-design.md">Database design and ERD</a></p></article>
+          <article class="card"><span class="card-number mono">04 — DATABASE</span><h3>Schema Versioning and Relationships</h3><p>Eight hosted Flyway migrations succeeded. The database has 13 application tables and the migration history table, including composite keys, employee audit relationships, supplier-specific prices and transactional receipt history.</p><p><a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/database-design.md">Database design and ERD</a></p></article>
           <article class="card"><span class="card-number mono">05 — CONTAINERS</span><h3>Docker and Testcontainers</h3><p>The backend Docker image and PostgreSQL 17 Alpine image are available locally. Testcontainers integration tests exercise PostgreSQL in isolation; the supplied Docker capture shows Ryuk's cleanup service, not a running PostgreSQL container.</p></article>
           <article class="card"><span class="card-number mono">06 — CLOUD RELEASE</span><h3>Published Application</h3><p>Render deployed backend b24d6cc and Netlify published frontend 1ab9f57 on 29 November. Supabase stores the shared sample records. The public demo API is enabled and all four role logins are owner-confirmed.</p><p><a href="https://stockflow-management.netlify.app/api/demo/status">Live demo status</a></p></article>
         </div>
-        <div class="actions"><a class="btn btn-primary" href="https://stockflow-management.netlify.app/login">Open Live Recruiter Demo</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/engineering-evidence.md">Evidence &amp; Recruiter Walkthrough</a></div>
+        <div class="actions"><a class="btn btn-primary" href="https://stockflow-management.netlify.app/login">Open Live Recruiter Demo</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/engineering-evidence.md">Evidence &amp; Recruiter Walkthrough</a></div>
         <div id="stockflow-evidence-gallery" hidden style="margin-top:32px">
           <div class="section-heading"><h2>Captured Engineering Evidence</h2><p>Actual project screenshots, with captions explaining the observed result. Select an image to open it at full size.</p></div>
           <div class="grid" id="stockflow-evidence-grid"></div>
@@ -286,7 +286,7 @@
           <article class="card"><span class="card-number mono">CLOUD</span><h3>Cloud Configuration</h3><p>Render supplies the runtime port and environment variables. Database credentials and JWT signing keys stay outside source control. Actuator provides a health endpoint.</p></article>
           <article class="card"><span class="card-number mono">CI/CD</span><h3>Continuous Integration</h3><p>GitHub Actions runs Maven verification and Angular build and test checks. Testcontainers provides isolated PostgreSQL integration tests.</p></article>
         </div>
-        <div class="actions"><a class="btn btn-outline" href="https://stockflow-management.netlify.app/">Live Demo</a><a class="btn btn-outline" href="https://stockflow-backend-5cke.onrender.com/actuator/health">Backend Health</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/Dockerfile">View Dockerfile</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/README.md#cloud-deployment-and-containerization">Deployment Documentation</a></div>
+        <div class="actions"><a class="btn btn-outline" href="https://stockflow-management.netlify.app/">Live Demo</a><a class="btn btn-outline" href="https://stockflow-backend-5cke.onrender.com/actuator/health">Backend Health</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/Dockerfile">View Dockerfile</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/README.md#cloud-deployment-and-containerization">Deployment Documentation</a></div>
       </div>
     </section>
 
@@ -302,49 +302,49 @@
             <h3>System Design</h3>
             <p>System architecture, application components and design decisions.</p>
             <div class="actions">
-              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/system-design.md" target="_blank" rel="noopener noreferrer">View System Design ↗</a>
+              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/system-design.md" target="_blank" rel="noopener noreferrer">View System Design ↗</a>
             </div>
           </article>
           <article class="card">
             <h3>Database Design &amp; ERD</h3>
             <p>PostgreSQL entities, relationships, constraints and the entity-relationship diagram.</p>
             <div class="actions">
-              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/database-design.md" target="_blank" rel="noopener noreferrer">View Database Design &amp; ERD ↗</a>
+              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/database-design.md" target="_blank" rel="noopener noreferrer">View Database Design &amp; ERD ↗</a>
             </div>
           </article>
           <article class="card">
             <h3>API Contract</h3>
             <p>REST API endpoints, request and response structures, and API contracts.</p>
             <div class="actions">
-              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/api-contract.md" target="_blank" rel="noopener noreferrer">View API Contract ↗</a>
+              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/api-contract.md" target="_blank" rel="noopener noreferrer">View API Contract ↗</a>
             </div>
           </article>
           <article class="card">
             <h3>Physical Data Flow Diagram</h3>
             <p>Data movement between application components and persistent storage.</p>
             <div class="actions">
-              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/physical-dfd.md" target="_blank" rel="noopener noreferrer">View Physical Data Flow Diagram ↗</a>
+              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/physical-dfd.md" target="_blank" rel="noopener noreferrer">View Physical Data Flow Diagram ↗</a>
             </div>
           </article>
           <article class="card">
             <h3>Security Design</h3>
             <p>Authentication, session management, role-based authorization and access control.</p>
             <div class="actions">
-              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/security-design.md" target="_blank" rel="noopener noreferrer">View Security Design ↗</a>
+              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/security-design.md" target="_blank" rel="noopener noreferrer">View Security Design ↗</a>
             </div>
           </article>
           <article class="card">
             <h3>Technical Specification</h3>
             <p>Functional requirements, business rules and technical specifications.</p>
             <div class="actions">
-              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/technical-specification.md" target="_blank" rel="noopener noreferrer">View Technical Specification ↗</a>
+              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/technical-specification.md" target="_blank" rel="noopener noreferrer">View Technical Specification ↗</a>
             </div>
           </article>
           <article class="card">
             <h3>Database Operations</h3>
             <p>Database migrations, configuration and data management.</p>
             <div class="actions">
-              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/feature/auth-persistence/docs/database-operations.md" target="_blank" rel="noopener noreferrer">View Database Operations ↗</a>
+              <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/database-operations.md" target="_blank" rel="noopener noreferrer">View Database Operations ↗</a>
             </div>
           </article>
         </div>
@@ -382,8 +382,8 @@
           <p>Explore the Angular frontend, Spring Boot backend and deployed application.</p>
           <div class="actions" style="justify-content:center">
             <a class="btn btn-primary" href="https://stockflow-management.netlify.app/">Live Demo</a>
-            <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/feature/auth-ui">Frontend GitHub</a>
-            <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/feature/auth-persistence">Backend GitHub</a>
+            <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/main">Frontend GitHub</a>
+            <a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main">Backend GitHub</a>
             <a class="btn btn-outline" href="index.html#projects">Back to Portfolio</a>
           </div>
         </div>
