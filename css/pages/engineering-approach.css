@@ -419,3 +419,15 @@ a:focus-visible {
 /* Page-specific spacing */
 .hero-description + .hero-description { margin-top: 16px; }
 #ai .grid + .hero-description { margin-top: 28px; }
+
+/* Decorative agent simulation; never intercepts user interaction. */
+.hero { position: relative; animation: none; }
+.agent-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.agent-cursor { position: absolute; top: 0; left: 0; opacity: 0; color: #2563eb; will-change: transform, opacity; }
+.agent-cursor svg { display: block; filter: drop-shadow(0 2px 2px #0003); }
+.agent-cursor span { display: block; margin-left: 13px; padding: 3px 9px; border-radius: 5px; background: #2563eb; color: white; font: 600 11px 'Poppins', sans-serif; white-space: nowrap; }
+.agent-1 { color: #047857; }
+.agent-1 span { background: #047857; }
+.agent-2 { color: #7c3aed; }
+.agent-2 span { background: #7c3aed; }
+@media (prefers-reduced-motion: reduce) { .agent-layer { display: none; } }
