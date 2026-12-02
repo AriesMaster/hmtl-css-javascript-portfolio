@@ -2,7 +2,7 @@
   'use strict';
   const hero = document.querySelector('.hero');
   if (!hero || !hero.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  try { if (sessionStorage.getItem('engineering-intro-played')) return; } catch {}
+
   const targets = [...hero.querySelectorAll('.eyebrow, h1, .hero-description, .actions')];
   if (!targets.length) return;
   const layer = document.createElement('div');
@@ -26,8 +26,6 @@
     layer.remove();
     hero.removeEventListener('focusin', finish);
     hero.removeEventListener('pointerdown', finish);
-    window.removeEventListener('scroll', finish);
-    window.removeEventListener('resize', finish);
     motion.removeEventListener('change', finish);
   };
   try {
@@ -48,10 +46,8 @@
     });
     hero.addEventListener('focusin',finish);
     hero.addEventListener('pointerdown',finish);
-    window.addEventListener('scroll',finish,{passive:true});
-    window.addEventListener('resize',finish);
     motion.addEventListener('change',finish);
-    try { sessionStorage.setItem('engineering-intro-played','1'); } catch {}
+
     setTimeout(finish, 3200);
   } catch { finish(); }
 })();
