@@ -86,7 +86,7 @@ A deployed, fully connected dental practice management portfolio application usi
 
 [Live Application](https://brightsmiledentalfrontend.netlify.app/) · [Case Study](https://thabo.netlify.app/brightsmile.html) · [Frontend Source](https://github.com/AriesMaster/BrightSmileDentalFrontEnd) · [Backend Source](https://github.com/AriesMaster/BrightSmileDentalBackEnd) · [Engineering Documentation](https://github.com/AriesMaster/BrightSmileDentalBackEnd/tree/master/docs)
 
-#### StockFlow — Stock and Purchase Order Management (In Development)
+#### StockFlow — Stock and Purchase Order Management (Deployed)
 
 StockFlow is a full-stack procurement and inventory application built with Angular and Java 21 / Spring Boot. It implements supplier-specific catalogues, purchase orders, independent approval, transactional goods receiving, stock movement history and live role-specific dashboards and CSV reporting. On 29 November 2026, the reporting milestone passed 132 backend and 145 frontend tests. All four role workspaces and a full receipt-to-inventory workflow were verified locally. Subsequent UI, homepage and navigation improvements passed CI. The public demo is enabled with four protected role accounts, and all four hosted logins are owner-confirmed. Production hardening and complete hosted workflow acceptance remain next.
 
@@ -228,3 +228,9 @@ All rights reserved unless a separate license is added to this repository.
 [Live demo](https://stockflow-management.netlify.app/login) · [Case study](https://thabo.netlify.app/stockflow.html#engineering-evidence) · [Engineering evidence and walkthrough](https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/engineering-evidence.md)
 
 Latest successful paired CI: 134 backend and 150 frontend tests (284 total); earlier local screenshots show 134 and 148. Flyway V1–V8 succeeded; Render and Netlify deployments are published. The case study highlights the real demo account protections, non-destructive credential recovery, testing, containerization and database design. Gallery assets are prepared separately; the gallery displays once the assets/stockflow-evidence directory is published. Remaining: application gallery, full hosted acceptance, architecture, security, performance and observability.
+
+## Engineering release — 3 December 2026
+
+Both applications are live after four reviewed squash merges and four passing post-merge CI pipelines. StockFlow: paginated receipt-query optimization, regression tests and Angular directory refactoring. BrightSmile: appointment service extraction, 37 passing backend tests, security hardening, database indexing, health checks and frontend cleanup. BrightSmile's three public demo roles passed browser login and read-only dashboard checks. StockFlow public checks passed; post-release authenticated verification remains pending after a browser timeout. Production mutation and negative role-access testing remain outstanding.
+
+[StockFlow release evidence](https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/production-release-2026-12-03.md) · [BrightSmile release evidence](https://github.com/AriesMaster/BrightSmileDentalBackEnd/blob/master/docs/production-release-2026-12-03.md)

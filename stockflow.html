@@ -359,21 +359,21 @@
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow mono">10 / Development Roadmap</p>
-          <h2>Software Quality and Release Preparation</h2>
-          <p>The planned core modules are implemented, including reporting and role-specific dashboards. The project is moving from feature development to maintainability, security and release preparation.</p>
+          <h2>Production Release and Engineering Quality</h2>
+          <p>The planned core modules are implemented, including reporting and role-specific dashboards. The reviewed frontend and backend are deployed. Both post-merge CI pipelines passed on 3 December 2026.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Implemented</h3>
             <p>Authentication, employee and catalogue management, draft editing and cancellation, approvals, goods receiving, inventory, movement history, live reporting and refined UI.</p>
           </article>
-          <article class="card"><span class="card-number mono">NEXT PRIORITY</span><h3>Next: Architecture and Code Quality</h3>
-            <p>Review domain rules, separation of concerns, duplication, exception handling and maintainability; preserve the verified business functionality.</p>
+          <article class="card"><span class="card-number mono">RELEASED</span><h3>Maintainability and Query Optimization</h3>
+            <p>Separated Angular templates and SCSS, added latest-request cancellation tests, and batched receipt history reads. For 100 receipts, the theoretical SQL statement count falls from 203 to 3; latency was not benchmarked.</p>
           </article>
           <article class="card"><span class="card-number mono">PLANNED</span><h3>End-to-End Verification</h3>
             <p>Complete manual rejection, partial receiving, report filtering and CSV export checks. Review security, performance and observability.</p>
           </article>
-          <article class="card"><span class="card-number mono">VERIFICATION</span><h3>Cloud Preview</h3>
-            <p>The current Render and Netlify deployments are live; all four public demo logins are owner-confirmed. Next, complete hosted workflow acceptance, review security, and promote a stable release.</p>
+          <article class="card"><span class="card-number mono">VERIFICATION</span><h3>Production Verification</h3>
+            <p>Render and Netlify production releases are live. Public smoke checks passed. Post-release authenticated testing timed out and remains pending.</p>
           </article>
         </div>
       </div>
@@ -383,6 +383,7 @@
         <div class="section-heading">
           <p class="eyebrow mono">Explore the Project</p>
           <h2>Source Code &amp; Live Application</h2>
+          <p><a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/production-release-2026-12-03.md">Production release record</a> · <a href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/blob/main/docs/technical-debt-review-2026-12-03.md">Technical debt review</a></p>
           <p>Explore the Angular frontend, Spring Boot backend and deployed application.</p>
           <div class="actions cs-justify-center">
             <a class="btn btn-primary" href="https://stockflow-management.netlify.app/">Live Demo</a>

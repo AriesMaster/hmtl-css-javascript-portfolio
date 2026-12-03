@@ -1130,13 +1130,13 @@ public async Task&lt;ActionResult&lt;IEnumerable&lt;AppointmentDto&gt;&gt;&gt;
         <div class="section-heading">
           <p class="eyebrow mono">11 / Development Roadmap</p>
           <h2>Live System &amp; Engineering Improvements</h2>
-          <p>BrightSmile Dental is deployed as a connected full-stack portfolio application. Continued development focuses on automated testing, CI/CD quality gates, security hardening and new product features—not completing the initial frontend/backend integration.</p>
+          <p>BrightSmile Dental is deployed as a connected full-stack portfolio application. The 3 December 2026 engineering release added automated tests, CI-gated deployment, service-layer refactoring, security hardening and database readiness monitoring.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">DEPLOYED</span><h3>Connected Full Stack</h3><p>Angular 21 on Netlify, ASP.NET Core 10 on Render and Supabase PostgreSQL, with production API integration.</p></article>
           <article class="card"><span class="card-number mono">IMPLEMENTED</span><h3>Role-Based Workflows</h3><p>Patient bookings, dentist appointment management, admin service and patient management, and reporting with CSV export.</p></article>
           <article class="card"><span class="card-number mono">DOCUMENTED</span><h3>Software Engineering Artifacts</h3><p>Architecture, ERD, requirements, security, deployment and testing strategy documents linked above.</p></article>
-          <article class="card"><span class="card-number mono">NEXT PRIORITY</span><h3>Automated Tests &amp; CI/CD</h3><p>Add xUnit integration tests, PostgreSQL concurrency tests, Angular tests and verified GitHub Actions checks.</p></article>
+          <article class="card"><span class="card-number mono">VERIFIED</span><h3>Automated Tests &amp; CI/CD</h3><p>37 backend tests passed, including PostgreSQL integration tests. Both post-merge CI pipelines passed; Render readiness is configured. All three demo roles passed browser login and read-only dashboard checks. Mutation and negative role-access testing remain outstanding.</p></article>
         </div>
       </div>
     </section>
@@ -1152,6 +1152,7 @@ public async Task&lt;ActionResult&lt;IEnumerable&lt;AppointmentDto&gt;&gt;&gt;
         <p class="muted">
           Explore the deployed Angular frontend, Render-hosted ASP.NET Core backend and technical documentation.
         </p>
+        <p><a href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/blob/master/docs/production-release-2026-12-03.md">Production release record</a> · <a href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/blob/master/docs/technical-debt-review-2026-12-03.md">Technical debt review</a></p>
         <div class="actions cs-justify-center">
           <a class="btn btn-primary"
              href="https://brightsmiledentalfrontend.netlify.app/"
