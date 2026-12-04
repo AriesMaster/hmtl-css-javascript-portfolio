@@ -42,10 +42,10 @@
         <p class="eyebrow mono">Full-Stack Software Engineering Case Study · Deployed</p>
         <h1>Stock<span>Flow</span></h1>
         <p class="hero-description">
-          StockFlow helps a small hardware store manage procurement, from supplier catalogues and purchase orders to approvals, goods receiving, inventory tracking and reporting.
+          StockFlow is a web-based purchasing and inventory management system designed for a small hardware store. It helps employees order products from suppliers, approve purchases, record deliveries and keep track of stock in one place.
         </p>
         <p class="hero-description">
-          The system preserves agreed supplier prices, separates purchasing from approval and records deliveries and stock movements in a single database transaction. Live reports distinguish committed purchases, received goods and outstanding quantities.
+          Built with Angular, Java, Spring Boot and PostgreSQL, the application connects role-specific dashboards to REST APIs that enforce purchasing rules and maintain accurate inventory records.
         </p>
         <div class="tech-tags">
           <span class="tag">Angular 22</span>
@@ -87,7 +87,12 @@
         <div class="section-heading">
           <p class="eyebrow mono">01 / Project Overview</p>
           <h2>From Supplier Catalogue to Inventory</h2>
-          <p>The implemented workflow covers supplier-specific catalogues, purchase order creation and editing, approval decisions, partial and full receiving, inventory balances, stock movement history and live reporting.</p>
+          <h3>The problem</h3>
+          <p>Imagine a hardware store that manages supplier prices, purchase orders and deliveries using spreadsheets and emails. Staff may struggle to track which orders have been approved, what has arrived and how much stock is available.</p>
+          <h3>The solution</h3>
+          <p>StockFlow brings these activities into one system. A purchasing officer creates an order, another authorized employee approves it, and warehouse staff record the goods that actually arrive. Inventory updates only when goods are received, while reports show committed purchases and outstanding deliveries.</p>
+          <h3>How the technology supports the workflow</h3>
+          <p>Angular and TypeScript provide the employee interface. Java and Spring Boot implement REST APIs and business rules, while Spring Security enforces employee permissions. PostgreSQL stores supplier prices, orders and inventory; JPA and Spring JDBC handle persistence and transactional stock updates, and Flyway manages database schema changes.</p>
         </div>
         <div class="grid">
           <article class="card"><span class="card-number mono">01 — PROCUREMENT</span><h3>Purchase Orders</h3>
