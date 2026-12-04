@@ -13,7 +13,7 @@
 <body>
 <header class="navbar"><nav class="container nav-inner" aria-label="Page navigation">
 <a href="index.html" class="brand">&lt;Thabo /&gt;</a>
-<div class="nav-links"><a href="index.html">Portfolio</a><a href="#process">Process</a><a href="#ai">AI-assisted development</a><a href="#evidence">Project evidence</a></div>
+<div class="nav-links"><a href="index.html">Portfolio</a><a href="#process">Process</a><a href="#testing">Testing</a><a href="#ai">AI-assisted development</a><a href="#evidence">Project evidence</a></div>
 </nav></header>
 <main>
 <section class="hero"><div class="container">
@@ -33,8 +33,18 @@
 <article class="card"><span class="card-number mono">05</span><h3>Deployment</h3><p>Use Git, CI/CD, environment configuration and cloud deployment to make releases repeatable and traceable.</p></article>
 <article class="card"><span class="card-number mono">06</span><h3>Continuous improvement</h3><p>Review changes, document technical debt, refactor where justified and preserve existing behaviour through regression tests.</p></article>
 </div></div></section>
-<section class="section section-alt" id="ai"><div class="container">
-<div class="section-heading"><p class="eyebrow mono">02 / AI-assisted software engineering</p><h2>Productivity with technical ownership</h2><p>I use AI to accelerate research, explore alternatives, reduce repetitive work and improve feedback during development. It supports my engineering judgment rather than replacing it.</p></div>
+<section class="section section-alt" id="testing"><div class="container">
+<div class="section-heading"><p class="eyebrow mono">02 / Automated testing</p><h2>Automated testing &amp; quality assurance</h2><p>I incorporate automated testing into my development workflow to validate application behaviour, protect business rules and reduce regression risk.</p></div>
+<div class="grid grid-two">
+<article class="card"><h3>Unit testing</h3><p>Validate individual components and domain rules in isolation, including boundary conditions and invalid inputs.</p></article>
+<article class="card"><h3>Integration testing</h3><p>Verify interactions between APIs, services and persistence layers, including database constraints and migrations.</p></article>
+<article class="card"><h3>Security testing</h3><p>Validate authentication, authorization and access restrictions to protect application resources.</p></article>
+<article class="card"><h3>Regression testing and CI</h3><p>Run automated tests through continuous integration to detect unintended changes and failures before deployment.</p></article>
+</div><p class="hero-description">I use AI to identify potential edge cases while retaining responsibility for test correctness and implementation quality.</p>
+<div class="actions"><a class="btn btn-outline" href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/blob/main/docs/TESTING.md">BrightSmileDental testing documentation</a><a class="btn btn-outline" href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/actions">BrightSmileDental CI</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend">StockFlow source and tests</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/actions">StockFlow CI</a></div>
+</div></section>
+<section class="section" id="ai"><div class="container">
+<div class="section-heading"><p class="eyebrow mono">03 / AI-assisted software engineering</p><h2>Productivity with technical ownership</h2><p>I use AI to accelerate research, explore alternatives, reduce repetitive work and improve feedback during development. It supports my engineering judgment rather than replacing it.</p></div>
 <div class="grid grid-two">
 <article class="card"><h3>Design and research</h3><p>I use AI to compare approaches and clarify unfamiliar concepts. I evaluate suggestions against requirements, documentation and project constraints.</p></article>
 <article class="card"><h3>Implementation and debugging</h3><p>I use AI to propose implementations and potential causes of defects. I inspect changes, understand the logic and verify fixes against actual behaviour.</p></article>
@@ -42,13 +52,13 @@
 <article class="card"><h3>Security and documentation</h3><p>I review authentication, authorization, input validation and dependency choices. I avoid exposing secrets or confidential data and check generated documentation against the implementation.</p></article>
 </div><p class="hero-description"><strong>AI accelerates my development process. Engineering knowledge drives my decisions.</strong></p>
 </div></section>
-<section class="section" id="evidence"><div class="container">
-<div class="section-heading"><p class="eyebrow mono">03 / Practical evidence</p><h2>Engineering decisions in my projects</h2><p>My projects provide concrete examples of the practices described above.</p></div>
+<section class="section section-alt" id="evidence"><div class="container">
+<div class="section-heading"><p class="eyebrow mono">04 / Practical evidence</p><h2>Engineering decisions in my projects</h2><p>My projects provide concrete examples of the practices described above.</p></div>
 <div class="grid grid-two">
 <article class="card"><h3>StockFlow</h3><p>Purchase order approvals, supplier pricing, transactional goods receiving and inventory tracking demonstrate the importance of business rules, relational modelling, authorization and automated testing.</p><div class="actions"><a class="btn btn-primary" href="stockflow.html">Case study</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderBackend">Backend source</a><a class="btn btn-outline" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend">Frontend source</a></div></article>
 <article class="card"><h3>BrightSmileDental</h3><p>Angular, ASP.NET Core and PostgreSQL support a dental practice management system with role-based access, REST APIs and database migrations.</p><div class="actions"><a class="btn btn-primary" href="brightsmile.html">Case study</a><a class="btn btn-outline" href="https://github.com/AriesMaster/BrightSmileDentalBackEnd">Backend source</a><a class="btn btn-outline" href="https://github.com/AriesMaster/BrightSmileDentalFrontEnd">Frontend source</a></div></article>
 </div></div></section>
-<section class="section section-alt"><div class="container"><div class="section-heading"><p class="eyebrow mono">04 / Engineering principles</p><h2>What guides my work</h2><p>Understand before implementing. Keep solutions as simple as the requirements allow. Verify assumptions through evidence. Treat security, testing and maintainability as engineering responsibilities. Take ownership of the changes I deliver and continue strengthening my technical fundamentals.</p></div><div class="actions"><a class="btn btn-primary" href="index.html">Back to portfolio</a></div></div></section>
+<section class="section"><div class="container"><div class="section-heading"><p class="eyebrow mono">05 / Engineering principles</p><h2>What guides my work</h2><p>Understand before implementing. Keep solutions as simple as the requirements allow. Verify assumptions through evidence. Treat security, testing and maintainability as engineering responsibilities. Take ownership of the changes I deliver and continue strengthening my technical fundamentals.</p></div><div class="actions"><a class="btn btn-primary" href="index.html">Back to portfolio</a></div></div></section>
 </main>
   <script src="js/engineering-approach.js"></script>
 </body>
