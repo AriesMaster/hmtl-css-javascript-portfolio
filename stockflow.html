@@ -157,6 +157,10 @@
           <h2>One Supplier, Multiple Product Lines</h2>
           <p>A purchase order is a store's request to buy products from one supplier. It can contain several products, but each item must be offered by the selected supplier at that supplier's price.</p>
         </div>
+        <figure class="technical-diagram">
+          <img src="assets/diagrams/stockflow-procurement.svg" alt="StockFlow procurement flow: supplier catalogue, draft order, independent approval or rejection, delivery receipts, then atomic inventory and movement updates." width="640" loading="lazy" decoding="async">
+          <figcaption>Stock changes only when approved orders receive deliveries; rejected orders do not alter inventory.</figcaption>
+        </figure>
         <div class="grid">
           <article class="card"><span class="card-number mono">01 — SUPPLIER</span><h3>1. Select the Supplier</h3>
             <p>The form searches active suppliers. When the user chooses one, StockFlow loads only that supplier's active product catalogue. Changing supplier clears the current draft lines.</p>
