@@ -188,3 +188,55 @@
 @media(prefers-reduced-motion:reduce) {
   .cosmic-wave-stream { animation:none!important; }
 }
+
+/* Atmospheric nebula: static, lightweight silver-blue radial gradients.
+   Keep the central reading area clear; no blur filters or image downloads. */
+.orbital-layer {
+  background:
+    radial-gradient(ellipse at 8% 26%,rgba(116,135,160,.15),transparent 43%),
+    radial-gradient(ellipse at 94% 76%,rgba(100,108,123,.11),transparent 38%),
+    radial-gradient(ellipse at 25% 95%,rgba(156,169,186,.09),transparent 32%);
+}
+.cosmic-section-layer {
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(116,135,160,.12),transparent 42%),
+    radial-gradient(ellipse at 100% 0%,rgba(100,108,123,.09),transparent 36%);
+}
+
+/* A brief energy signal along the existing cosmic wave. */
+.cosmic-energy-pulse {
+  fill:none;
+  stroke:#405f89;
+  stroke-width:2.6;
+  stroke-linecap:round;
+  stroke-dasharray:7 100;
+  stroke-dashoffset:7;
+  opacity:0;
+  animation:cosmic-energy-travel 9s linear infinite;
+  animation-play-state:paused;
+}
+.cosmic-wave-right .cosmic-energy-pulse { animation-delay:-4.5s; }
+.cosmic-section-active .cosmic-energy-pulse { animation-play-state:running; }
+@keyframes cosmic-energy-travel {
+  0% { stroke-dashoffset:7; opacity:0; }
+  5% { opacity:.9; }
+  35% { stroke-dashoffset:-100; opacity:.9; }
+  39%,100% { stroke-dashoffset:-100; opacity:0; }
+}
+
+/* Enhance existing conceptual data-flow signals without changing their timing,
+   direction, diagram content or existing Play/Pause controls. */
+svg.flow-diagram .flow-pulse {
+  stroke:#3974c3;
+  stroke-width:4.5;
+}
+@media(max-width:640px) {
+  .orbital-layer {
+    background:radial-gradient(ellipse at 8% 20%,rgba(116,135,160,.10),transparent 48%),
+      radial-gradient(ellipse at 96% 80%,rgba(100,108,123,.08),transparent 42%);
+  }
+  .cosmic-energy-pulse { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cosmic-energy-pulse { animation:none!important; opacity:0!important; }
+}
