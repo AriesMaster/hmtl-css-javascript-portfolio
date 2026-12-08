@@ -22,3 +22,35 @@
 @media(prefers-reduced-motion:reduce) {
   .orbital-spin,.orbital-float { animation:none!important; }
 }
+
+/* Occasional shooting stars: two compositor-friendly streaks, no extra DOM or assets. */
+.orbital-layer::before,
+.orbital-layer::after {
+  content:"";
+  position:absolute;
+  width:clamp(48px,7vw,94px);
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(59,130,246,.35) 55%,#111 96%);
+  opacity:0;
+  pointer-events:none;
+  animation:orbital-shooting-star 13s linear infinite;
+  animation-play-state:paused;
+}
+.orbital-layer::before { left:3%; top:7%; animation-delay:1s; }
+.orbital-layer::after { left:70%; top:15%; animation-duration:19s; animation-delay:6s; }
+.orbit-active .orbital-layer::before,
+.orbit-active .orbital-layer::after { animation-play-state:running; }
+@keyframes orbital-shooting-star {
+  0% { transform:translate3d(-48px,-26px,0) rotate(28deg); opacity:0; }
+  1% { opacity:.85; }
+  8% { opacity:.8; }
+  12%,100% { transform:translate3d(220px,117px,0) rotate(28deg); opacity:0; }
+}
+@media(max-width:640px) {
+  .orbital-layer::after { left:58%; top:9%; }
+  .orbital-layer::before { left:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orbital-layer::before,.orbital-layer::after { display:none; animation:none; }
+}
