@@ -37,3 +37,11 @@ a.skills-card:hover { transform:translateY(-5px); box-shadow:0 20px 50px rgba(0,
 .skills-panel svg text { fill:var(--text-color); }
 .skills-panel a:not(.skills-card):hover { color:var(--accent); }
 @media(prefers-reduced-motion:reduce) { .skills-card,.skills-page .skills-nav a::after { transition:none; } a.skills-card:hover { transform:none; } }
+
+/* Animated data flow: only the moving packet is animated. */
+.skills-panel svg .flow-pulse { fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; stroke-dasharray:14 110; stroke-dashoffset:14; opacity:0; pointer-events:none; }
+.flow-run .flow-pulse { animation:flow-packet 1.25s linear var(--flow-delay,0s) 1 both; }
+@keyframes flow-packet { 0% { stroke-dashoffset:14; opacity:0; } 12% { opacity:1; } 85% { opacity:1; } 100% { stroke-dashoffset:-100; opacity:0; } }
+.flow-replay { display:block; margin:0 auto 1rem; padding:8px 16px; border:1px solid var(--primary-color); border-radius:30px; background:var(--card-bg); color:var(--text-color); font:500 .8rem Poppins,system-ui,sans-serif; cursor:pointer; }
+.flow-replay:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .flow-pulse { animation:none!important; opacity:0!important; } .flow-replay { display:none; } }
