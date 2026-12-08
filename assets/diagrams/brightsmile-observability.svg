@@ -13,4 +13,10 @@
 <text x="482.5" y="411" font-size="16" font-weight="650" fill="#17643a">Verified in production</text><text x="482.5" y="433" font-size="14" fill="#17643a">HTTP metrics · request traces</text>
 <rect x="15" y="386" width="285" height="65" rx="9" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="157.5" y="411" font-size="16" font-weight="650">Next integration</text><text x="157.5" y="433" font-size="14" fill="#475569">Loki centralized logs</text>
-</g></svg>
+</g><style>
+/* Illustrative data packets; static arrows and labels remain readable. */
+.flow-pulse { fill:none; stroke:#3b82f6; stroke-width:4; stroke-linecap:round; stroke-dasharray:14 110; stroke-dashoffset:14; opacity:0; pointer-events:none; }
+.flow-pulse { animation:flow-packet 1.25s linear var(--flow-delay,0s) 1 both; }
+@keyframes flow-packet { 0% { stroke-dashoffset:14; opacity:0; } 12% { opacity:1; } 85% { opacity:1; } 100% { stroke-dashoffset:-100; opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .flow-pulse { animation:none!important; opacity:0!important; } }
+</style><g aria-hidden="true" class="flow-packets" pointer-events="none"><path class="flow-pulse" d="M320 117 V156" pathLength="100" style="--flow-delay:0s"/><path class="flow-pulse" d="M245 234 V259 H157.5 V287" pathLength="100" style="--flow-delay:0.95s"/><path class="flow-pulse" d="M395 234 V259 H482.5 V287" pathLength="100" style="--flow-delay:0.95s"/></g></svg>
