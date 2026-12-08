@@ -54,3 +54,80 @@
 @media(prefers-reduced-motion:reduce) {
   .orbital-layer::before,.orbital-layer::after { display:none; animation:none; }
 }
+
+/* Cosmic constellations: small SVG groups animate only in the visible hero. */
+.constellation-network { fill:none; stroke:#555; stroke-width:1.15; stroke-linejoin:round; opacity:.36; }
+.constellation-node { fill:#111; opacity:.72; }
+.constellation-twinkle { animation:constellation-breathe 9s ease-in-out infinite alternate; animation-play-state:paused; }
+.orbital-cluster.right .constellation-twinkle { animation-delay:-4s; }
+.orbit-active .constellation-twinkle { animation-play-state:running; }
+@keyframes constellation-breathe {
+  from { opacity:.45; }
+  to { opacity:1; }
+}
+
+/* Gravitational lensing: thin rings outside the profile image, without layout shifts. */
+#profile .section__pic-container { position:relative; isolation:isolate; }
+#profile .section__pic-container::before,
+#profile .section__pic-container::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border-radius:50%;
+  z-index:-1;
+}
+#profile .section__pic-container::before {
+  inset:-10px;
+  border:1px solid rgba(17,17,17,.2);
+  border-top-color:rgba(17,17,17,.75);
+  border-right-color:rgba(80,100,130,.55);
+  box-shadow:0 0 0 4px rgba(17,17,17,.035);
+  transform:rotate(-28deg);
+  animation:profile-lens-orbit 26s linear infinite;
+  animation-play-state:paused;
+}
+#profile .section__pic-container::after {
+  inset:-19px;
+  border:1px dashed rgba(17,17,17,.26);
+  border-bottom-color:rgba(70,90,120,.62);
+  transform:rotate(24deg);
+  animation:profile-lens-orbit 40s linear infinite reverse;
+  animation-play-state:paused;
+}
+#profile.orbit-active .section__pic-container::before,
+#profile.orbit-active .section__pic-container::after { animation-play-state:running; }
+@keyframes profile-lens-orbit { to { transform:rotate(332deg); } }
+
+/* Holographic edges: a restrained silver/blue sheen on interaction.
+   The mask confines the decoration to the border and never covers text. */
+:where(.project-card,.details-container,.skills-card,main .card) { position:relative; }
+@supports (mask-composite: exclude) {
+  :where(.project-card,.details-container,.skills-card,main .card)::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    padding:2px;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(130deg,#141414 0%,#a9b4c4 24%,#f6f9ff 39%,#748ca9 52%,#cfd6e0 67%,#34383e 100%);
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+    opacity:0;
+    transition:opacity .25s ease;
+  }
+  @media(hover:hover) {
+    :where(.project-card,.details-container,.skills-card,main .card):hover::after { opacity:.95; }
+  }
+  :where(.project-card,.details-container,.skills-card,main .card):focus-within::after { opacity:.95; }
+}
+@media(max-width:640px) {
+  #profile .section__pic-container::before { inset:-7px; }
+  #profile .section__pic-container::after { inset:-12px; }
+  .constellation-network { opacity:.24; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .constellation-twinkle,
+  #profile .section__pic-container::before,
+  #profile .section__pic-container::after { animation:none!important; }
+  :where(.project-card,.details-container,.skills-card,main .card)::after { transition:none; }
+}
