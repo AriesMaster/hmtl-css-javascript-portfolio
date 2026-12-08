@@ -771,3 +771,12 @@ footer a {
     font-size: 0.85rem;
     text-align: center;
 }
+
+/* Visible, repeatable data flow; pause when offscreen or requested. */
+svg.flow-diagram { display:block; width:100%; height:auto; margin:1rem auto; }
+svg.flow-diagram .flow-pulse { fill:none; stroke:#2563eb; stroke-width:6; stroke-linecap:round; stroke-dasharray:24 100; stroke-dashoffset:24; opacity:0; pointer-events:none; }
+svg.flow-diagram.flow-run .flow-pulse { animation:flow-packet 4s linear var(--flow-delay,0s) infinite; }
+@keyframes flow-packet { 0% { stroke-dashoffset:24; opacity:0; } 5% { opacity:1; } 40% { stroke-dashoffset:-100; opacity:1; } 44%,100% { stroke-dashoffset:-100; opacity:0; } }
+.flow-replay { display:block; margin:0 auto 1rem; padding:10px 18px; border:1px solid #111; border-radius:30px; background:#fff; color:#111; font:500 .85rem Poppins,system-ui,sans-serif; cursor:pointer; }
+.flow-replay:focus-visible { outline:2px solid #3b82f6; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { svg.flow-diagram .flow-pulse { animation:none!important; opacity:0!important; } .flow-replay { display:none; } }
