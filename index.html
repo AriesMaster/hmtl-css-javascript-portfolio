@@ -8,11 +8,12 @@
     <title>Thabo Mavundza | Junior Software Developer</title>
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/pages/home.css?v=orbits1">
+    <link rel="stylesheet" href="css/pages/home.css?v=orbits2">
     <link rel="stylesheet" href="css/responsive.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
     </style>
+<link rel="stylesheet" href="css/components/orbital-effects.css?v=1">
 </head>
 <body>
     <!-- =========================
@@ -60,39 +61,6 @@
          PROFILE / HERO
     ========================== -->
     <section id="profile">
-        <svg class="hero-orbits" aria-hidden="true" focusable="false" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice">
-            <g transform="translate(-80 40)">
-                <circle class="orbit-track" cx="240" cy="240" r="220"/>
-                <circle class="orbit-ring" cx="240" cy="240" r="175"/>
-                <g class="orbit-spin">
-                    <ellipse class="orbit-ring" cx="240" cy="240" rx="220" ry="94" transform="rotate(-32 240 240)"/>
-                    <circle class="orbit-particle" cx="415" cy="240" r="4"/>
-                    <circle class="orbit-particle" cx="65" cy="240" r="2.5"/>
-                </g>
-                <g class="orbit-spin reverse">
-                    <circle class="orbit-track" cx="240" cy="240" r="195"/>
-                    <circle class="orbit-particle" cx="240" cy="45" r="3.5"/>
-                </g>
-            </g>
-            <g transform="translate(830 210)">
-                <circle class="orbit-ring" cx="240" cy="240" r="150"/>
-                <circle class="orbit-track" cx="240" cy="240" r="205"/>
-                <g class="orbit-spin reverse">
-                    <ellipse class="orbit-ring" cx="240" cy="240" rx="205" ry="85" transform="rotate(35 240 240)"/>
-                    <circle class="orbit-particle" cx="390" cy="240" r="4"/>
-                    <circle class="orbit-particle" cx="90" cy="240" r="3"/>
-                </g>
-            </g>
-            <g class="orbit-drift">
-                <path class="orbit-track" d="M80 580L160 525L280 580M900 80L1030 35L1120 110"/>
-                <circle class="orbit-particle" cx="80" cy="580" r="3"/>
-                <circle class="orbit-particle" cx="160" cy="525" r="4"/>
-                <circle class="orbit-particle" cx="280" cy="580" r="2"/>
-                <circle class="orbit-particle" cx="900" cy="80" r="3"/>
-                <circle class="orbit-particle" cx="1030" cy="35" r="4"/>
-                <circle class="orbit-particle" cx="1120" cy="110" r="2"/>
-            </g>
-        </svg>
         <div class="section__pic-container">
             <img src="./assets/profile-pic11.png"
                  alt="Thabo Mavundza profile picture">
@@ -1058,5 +1026,6 @@
          JAVASCRIPT
     ========================== -->
     <script src="script.js"></script>
+<script src="js/orbital-effects.js?v=1" defer></script>
 </body>
 </html>
