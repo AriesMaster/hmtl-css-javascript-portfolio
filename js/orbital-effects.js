@@ -36,3 +36,39 @@
   motion.addEventListener?.('change',update);
   update();
 })();
+
+/* Section decoration is independent of the hero. One observer, no scroll handlers. */
+(() => {
+  const sections = document.querySelectorAll('#about, #work, #projects, #experience, #lifecycle, #bookshelf, #contact, main section.section');
+  if (!sections.length) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+  function wave(side) {
+    const points = [[7,23,2],[25,18,1.2],[49,12,1.6],[69,20,1],[94,30,2],[116,40,1.4],[145,39,1.5],[168,26,2],[192,18,1.1],[216,24,1.4],[238,37,1],[265,41,1.5],[285,31,1],[310,22,1.4],[334,27,1]];
+    const dots = points.map(([x,y,r])=>'<circle class="cosmic-wave-particle" cx="'+x+'" cy="'+y+'" r="'+r+'"/>').join('');
+    return '<svg class="cosmic-wave cosmic-wave-'+side+'" viewBox="0 0 360 64" focusable="false" xmlns="http://www.w3.org/2000/svg">'+
+      '<g class="cosmic-wave-stream"><path class="cosmic-wave-trail" d="M0 28Q50 -2 95 30T180 28T265 40T360 18M0 42Q48 12 95 42T180 42T265 53T360 32"/>'+dots+'</g></svg>';
+  }
+  const sync = section => section.classList.toggle('cosmic-section-active',visible.has(section) && !document.hidden && !motion.matches);
+  const syncAll = () => sections.forEach(sync);
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      const section=entry.target.parentElement;
+      if (!section) return;
+      if(entry.isIntersecting) visible.add(section); else visible.delete(section);
+      sync(section);
+    });
+  }) : null;
+  sections.forEach(section=>{
+    if(section.classList.contains('cosmic-section')) return;
+    const layer=document.createElement('div');
+    layer.className='cosmic-section-layer';
+    layer.setAttribute('aria-hidden','true');
+    layer.innerHTML=wave('left')+wave('right')+'<span class="cosmic-eclipse"></span>';
+    section.classList.add('cosmic-section');
+    section.prepend(layer);
+    if(observer) observer.observe(layer);
+  });
+  document.addEventListener('visibilitychange',syncAll);
+  motion.addEventListener?.('change',syncAll);
+})();
