@@ -48,13 +48,3 @@ svg.flow-diagram.flow-run .flow-pulse { animation:flow-packet 4s linear var(--fl
 .flow-replay:focus-visible { outline:2px solid #3b82f6; outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { svg.flow-diagram .flow-pulse { animation:none!important; opacity:0!important; } .flow-replay { display:none; } }
 
-/* Subtle HUD corner details, using the portfolio's existing accent. */
-.skills-page > .skills-grid > a.skills-card { position:relative; }
-.skills-page > .skills-grid > a.skills-card::before,
-.skills-page > .skills-grid > a.skills-card::after {
-  content:""; position:absolute; width:24px; height:24px;
-  pointer-events:none; border:0 solid var(--accent,#3b82f6); opacity:.78;
-}
-.skills-page > .skills-grid > a.skills-card::before { top:7px; left:7px; border-top-width:2px; border-left-width:2px; border-top-left-radius:8px; }
-.skills-page > .skills-grid > a.skills-card::after { bottom:7px; right:7px; border-bottom-width:2px; border-right-width:2px; border-bottom-right-radius:8px; }
-@media(max-width:480px) { .skills-page > .skills-grid > a.skills-card::before, .skills-page > .skills-grid > a.skills-card::after { width:16px; height:16px; } }
