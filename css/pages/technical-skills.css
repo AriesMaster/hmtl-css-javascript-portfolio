@@ -21,25 +21,19 @@ a.skills-card:hover { border-color:var(--primary-color); }
 @media(max-width:640px) { .skills-grid { grid-template-columns:1fr; } .skills-page { padding:1rem 1rem 2rem; } .skills-page .skills-nav { margin-bottom:1.5rem; } .skills-card { padding:1rem; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
-/* Technical skills: restrained blue accents and visual hierarchy */
-.skills-page { --skills-blue:#2563eb; --skills-blue-soft:#eff6ff; --skills-blue-border:#bfdbfe; }
-.skills-page h1 { color:#172554; }
-.skills-page .skills-nav { border-bottom:2px solid var(--skills-blue-border); }
-.skills-page .skills-nav a:hover { color:var(--skills-blue); }
-.skills-page .skills-nav a[href="technical-skills.html"] { color:var(--skills-blue); font-weight:600; }
-.skills-card { border-color:#dbe3ef; box-shadow:0 3px 12px rgba(30,64,175,.06); }
-.skills-card h2 { color:#1e40af; }
-a.skills-card { border-left:4px solid var(--skills-blue); background:linear-gradient(135deg,#fff 55%,#eff6ff); transition:box-shadow .2s,border-color .2s; }
-a.skills-card:hover { border-color:var(--skills-blue); box-shadow:0 8px 24px rgba(37,99,235,.15); }
-.skills-panel { box-shadow:0 4px 18px rgba(15,23,42,.055); }
-.skills-page > .skills-panel:first-of-type { background:var(--skills-blue-soft); border-color:var(--skills-blue-border); border-left:4px solid var(--skills-blue); }
-.skills-panel h2 { color:#1e3a8a; }
-.skills-panel a:not(.skills-card) { color:#1d4ed8; }
-.skills-panel:has(svg) { border-color:var(--skills-blue-border); background:linear-gradient(180deg,#fff,#f8fbff); }
-.skills-panel svg { color:#1e40af; }
-.skills-panel svg rect { fill:#eff6ff; stroke:#60a5fa; }
-.skills-panel svg rect:nth-of-type(2n) { fill:#dbeafe; stroke:#3b82f6; }
-.skills-panel svg path,.skills-panel svg line,.skills-panel svg polyline { stroke:#2563eb; }
-.skills-panel svg text { fill:#1e3a8a; }
-.skills-panel pre { background:#f1f5f9; border-color:#cbd5e1!important; color:#1e293b; }
-@media(prefers-reduced-motion:reduce) { a.skills-card { transition:none; } }
+/* Match Engineering Approach: neutral cards, shared accent and shadows. */
+.skills-page { --accent-light:#eff6ff; }
+.skills-page h1,.skills-page h2 { color:var(--text-color); }
+.skills-page h1 span { color:var(--accent); }
+.skills-page .skills-nav a { position:relative; text-decoration:none; }
+.skills-page .skills-nav a::after { content:""; position:absolute; left:0; bottom:-5px; height:2px; width:0; background:var(--accent); transition:width .3s; }
+.skills-page .skills-nav a:hover::after,.skills-page .skills-nav a:focus-visible::after { width:100%; }
+.skills-card { border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.12); transition:transform .3s,box-shadow .3s; }
+a.skills-card:hover { transform:translateY(-5px); box-shadow:0 20px 50px rgba(0,0,0,.2); border-color:var(--accent); }
+.skills-panel { border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+.skills-page > .skills-panel:first-of-type { background:var(--accent-light); border-left:3px solid var(--accent); }
+.skills-panel svg rect { fill:var(--accent-light); stroke:var(--accent); }
+.skills-panel svg path,.skills-panel svg line,.skills-panel svg polyline { stroke:var(--accent); }
+.skills-panel svg text { fill:var(--text-color); }
+.skills-panel a:not(.skills-card):hover { color:var(--accent); }
+@media(prefers-reduced-motion:reduce) { .skills-card,.skills-page .skills-nav a::after { transition:none; } a.skills-card:hover { transform:none; } }
