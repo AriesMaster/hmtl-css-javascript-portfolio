@@ -240,3 +240,51 @@ svg.flow-diagram .flow-pulse {
 @media(prefers-reduced-motion:reduce) {
   .cosmic-energy-pulse { animation:none!important; opacity:0!important; }
 }
+
+/* Supernova: a single outward halo on interaction, never an infinite loop.
+   Keep the existing button colors, shadows, focus outlines and hit targets. */
+:where(.btn,.project-btn,.flow-replay) { position:relative; }
+:where(.btn,.project-btn,.flow-replay)::after {
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:inherit;
+  border:1px solid rgba(93,121,166,.7);
+  box-shadow:0 0 9px rgba(95,126,177,.35);
+  pointer-events:none;
+  opacity:0;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  :where(.btn,.project-btn,.flow-replay):hover::after {
+    animation:cosmic-supernova .7s ease-out 1;
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :where(.btn,.project-btn,.flow-replay):focus-visible::after {
+    animation:cosmic-supernova .7s ease-out 1;
+  }
+}
+@keyframes cosmic-supernova {
+  0% { transform:scale(1); opacity:.85; }
+  100% { transform:scale(1.075,1.22); opacity:0; }
+}
+
+/* Orbital trajectory: a continuous, quiet edge path linking the story sections.
+   Static decoration, no extra markup, no layout impact, no mobile clutter.
+   Each segment enters and leaves at the same horizontal coordinate. */
+@media(min-width:1280px) {
+  .cosmic-section::before {
+    content:"";
+    position:absolute;
+    inset:0 auto 0 1.25%;
+    width:32px;
+    z-index:-1;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 50% 5px,rgba(30,41,59,.55) 0 2px,transparent 2.6px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 400' preserveAspectRatio='none'%3E%3Cpath d='M16 0 C16 44 4 56 4 100 S28 156 28 200 S4 256 4 300 S16 356 16 400' fill='none' stroke='%2364748b' stroke-width='1' stroke-dasharray='2 6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-size:100% 12px,100% 100%;
+    opacity:.36;
+  }
+}
