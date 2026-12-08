@@ -14,19 +14,6 @@
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
     </style>
 <link rel="stylesheet" href="css/components/orbital-effects.css?v=1">
-
-    <style>
-        /* Progressive disclosure: preserve primary information, reveal supporting detail on demand. */
-        .portfolio-disclosure { margin-top: 1rem; text-align: left; min-width: 0; }
-        .portfolio-disclosure > summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; padding: 0.65rem 0; line-height: 1.5; }
-        .portfolio-disclosure > summary:hover { text-decoration: underline; }
-        .portfolio-disclosure > summary:focus-visible { outline: 2px solid #3b82f6; outline-offset: 4px; border-radius: 3px; }
-        .portfolio-disclosure[open] > summary { margin-bottom: 0.5rem; }
-        .portfolio-disclosure > p { line-height: 1.65; overflow-wrap: anywhere; }
-        .portfolio-disclosure > h4 { margin: 0.75rem 0 0.5rem; color: var(--accent); }
-        .project-disclosure { border-top: 1px solid var(--border-color, #d0d0d0); padding-top: 0.35rem; }
-        .project-disclosure .disclosure-actions { margin-top: 0.5rem; }
-    </style>
 </head>
 <body>
     <!-- =========================
@@ -168,10 +155,9 @@
                         Major: Software Development
                         <br>
                         Minors: Accounting &amp; Statistics
-                        </p>
-                    <details class="portfolio-disclosure">
-                        <summary>View key academic modules</summary>
-                        <p>Object-Oriented Programming,
+                        <br><br>
+                        <strong>Key modules:</strong>
+                        Object-Oriented Programming,
                         Data Structures &amp; Algorithms,
                         Databases &amp; Advanced Databases,
                         Systems Analysis &amp; Design,
@@ -183,7 +169,6 @@
                         Decision Support Systems,
                         User Interface Programming.
                     </p>
-                    </details>
                 </div>
                 <!-- CERTIFICATES -->
                 <div class="details-container">
@@ -251,9 +236,9 @@
                 Focused on clean architecture, SOLID principles
                 and maintainable, well-documented code.
             </p>
-            <details class="portfolio-disclosure">
-                <summary>View responsibilities and key achievements</summary>
-                <h4>Major Duties</h4>
+            <h4 style="margin-bottom: 0.5rem; color: var(--accent);">
+                Major Duties
+            </h4>
             <ul>
                 <li>
                     Build Angular components, services,
@@ -319,7 +304,6 @@
                     and maintainable code
                 </li>
             </ul>
-            </details>
         </div>
         <!-- JAVA SI FACILITATOR -->
         <div class="details-container">
@@ -403,6 +387,23 @@
                             <span>Scalar / OpenAPI</span>
                         </div>
                         <div class="project-actions">
+
+                            <a class="project-btn secondary" href="https://github.com/AriesMaster/BrightSmileDentalFrontEnd"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Frontend Repository ↗
+                            </a>
+                            <a class="project-btn secondary" href="https://github.com/AriesMaster/BrightSmileDentalBackEnd"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Backend Repository ↗
+                            </a>
+                        
+                            <a href="brightsmile.html"
+                               class="project-btn primary">
+                                View Case Study
+                                <span aria-hidden="true">↗</span>
+                            </a>
                             <a href="https://brightsmiledentalfrontend.netlify.app/"
                                target="_blank"
                                rel="noopener noreferrer"
@@ -410,48 +411,28 @@
                                 Live Demo
                                 <span aria-hidden="true">↗</span>
                             </a>
-                            <a href="brightsmile.html"
-                               class="project-btn primary">
-                                View Case Study
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                        <details class="portfolio-disclosure project-disclosure">
-                            <summary>Source code &amp; technical documentation</summary>
-                            <div class="project-actions disclosure-actions">
-                                <a class="project-btn secondary" href="https://github.com/AriesMaster/BrightSmileDentalFrontEnd"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Frontend Repository ↗
-                            </a>
-                                <a class="project-btn secondary" href="https://github.com/AriesMaster/BrightSmileDentalBackEnd"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Backend Repository ↗
-                            </a>
-                                <a href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/tree/master/docs"
+                            <a href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/tree/master/docs"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="project-btn secondary">
                                 Engineering Docs
                                 <span aria-hidden="true">↗</span>
                             </a>
-                                <a href="https://brightsmiledentalbackend.onrender.com/api-docs"
+                            <a href="https://brightsmiledentalbackend.onrender.com/api-docs"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="project-btn secondary">
                                 Scalar API Reference
                                 <span aria-hidden="true">↗</span>
                             </a>
-                                <a href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/blob/master/docs/ARCHITECTURE.md"
+                            <a href="https://github.com/AriesMaster/BrightSmileDentalBackEnd/blob/master/docs/ARCHITECTURE.md"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="project-btn secondary">
                                 Architecture
                                 <span aria-hidden="true">↗</span>
                             </a>
-                            </div>
-                        </details>
+                        </div>
                     </div>
                     <!-- ENGINEERING HIGHLIGHTS -->
                     <div class="project-feature-panel">
@@ -516,21 +497,16 @@
                         <p class="project-description">StockFlow helps a hardware store manage procurement from supplier catalogues and purchase orders to approvals, partial deliveries and stock tracking. Orders preserve supplier-specific prices, and receipt transactions update inventory and maintain a traceable stock movement history. Role-specific dashboards and date-filtered reports use live database aggregates.</p>
                         <div class="project-tags"><span>Angular 22</span> <span>TypeScript</span> <span>Java 21 target</span> <span>Spring Boot 4</span> <span>Spring Security</span> <span>CORS</span> <span>CSRF</span> <span>Spring Data JPA</span> <span>Hibernate</span> <span>PostgreSQL</span> <span>Flyway</span> <span>Scalar / OpenAPI</span> <span>Docker</span> <span>GitHub Actions / CI/CD</span> <span>JUnit</span> <span>Vitest</span></div>
                         <div class="project-actions">
+                            <a class="project-btn secondary" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/main" target="_blank" rel="noopener noreferrer">Frontend Repository ↗</a>
+                            <a class="project-btn secondary" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main" target="_blank" rel="noopener noreferrer">Backend Repository ↗</a>
                             <a href="https://stockflow-management.netlify.app/" class="project-btn secondary">Live Demo <span aria-hidden="true">↗</span></a>
                             <a href="stockflow.html" class="project-btn primary">View Case Study <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main/docs" target="_blank" rel="noopener noreferrer" class="project-btn secondary">Engineering Docs <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/system-design.md" target="_blank" rel="noopener noreferrer" class="project-btn secondary">System Design <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/database-design.md" target="_blank" rel="noopener noreferrer" class="project-btn secondary">Database ERD <span aria-hidden="true">↗</span></a>
+                            <a href="https://stockflow-backend-5cke.onrender.com/api-docs.html" target="_blank" rel="noopener noreferrer" class="project-btn secondary">Scalar API Reference <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/api-contract.md" target="_blank" rel="noopener noreferrer" class="project-btn secondary">API Contract <span aria-hidden="true">↗</span></a>
                         </div>
-                        <details class="portfolio-disclosure project-disclosure">
-                            <summary>Source code &amp; technical documentation</summary>
-                            <div class="project-actions disclosure-actions">
-                                <a class="project-btn secondary" href="https://github.com/AriesMaster/StockPurchaseOrderFrontend/tree/main" target="_blank" rel="noopener noreferrer">Frontend Repository ↗</a>
-                                <a class="project-btn secondary" href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main" target="_blank" rel="noopener noreferrer">Backend Repository ↗</a>
-                                <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/tree/main/docs" target="_blank" rel="noopener noreferrer" class="project-btn secondary">Engineering Docs <span aria-hidden="true">↗</span></a>
-                                <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/system-design.md" target="_blank" rel="noopener noreferrer" class="project-btn secondary">System Design <span aria-hidden="true">↗</span></a>
-                                <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/database-design.md" target="_blank" rel="noopener noreferrer" class="project-btn secondary">Database ERD <span aria-hidden="true">↗</span></a>
-                                <a href="https://stockflow-backend-5cke.onrender.com/api-docs.html" target="_blank" rel="noopener noreferrer" class="project-btn secondary">Scalar API Reference <span aria-hidden="true">↗</span></a>
-                                <a href="https://github.com/AriesMaster/StockPurchaseOrderBackend/blob/main/docs/api-contract.md" target="_blank" rel="noopener noreferrer" class="project-btn secondary">API Contract <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </details>
                     </div>
                     <div class="project-feature-panel">
                         <div class="feature-panel-heading"><span class="feature-dot"></span>Engineering Highlights</div>
