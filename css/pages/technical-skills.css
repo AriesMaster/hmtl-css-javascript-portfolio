@@ -31,7 +31,7 @@ a.skills-card:hover { border-color:var(--primary-color); }
 .skills-card { border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.12); transition:transform .3s,box-shadow .3s; }
 a.skills-card:hover { transform:translateY(-5px); box-shadow:0 20px 50px rgba(0,0,0,.2); border-color:var(--accent); }
 .skills-panel { border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
-.skills-page > .skills-panel:first-of-type { background:var(--accent-light); border-left:3px solid var(--accent); }
+.skills-page > .skills-panel:first-of-type { background:var(--card-bg); border:1.5px solid var(--primary-color); border-radius:2rem; box-shadow:none; }
 .skills-panel svg rect { fill:var(--accent-light); stroke:var(--accent); }
 .skills-panel svg path,.skills-panel svg line,.skills-panel svg polyline { stroke:var(--accent); }
 .skills-panel svg text { fill:var(--text-color); }
