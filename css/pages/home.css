@@ -1278,3 +1278,18 @@ footer {
 #experience a.skill-evidence { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.2em; }
 #experience a.skill-evidence:hover, #experience a.skill-evidence:focus-visible { text-decoration-style: solid; }
 #experience .skill-evidence-note { text-align: center; font-size: 0.85rem; margin: 0.4rem 0; }
+
+/* Decorative orbital geometry — isolated to the profile section. */
+#profile { position:relative; isolation:isolate; overflow:hidden; }
+#profile > .section__pic-container, #profile > .section__text { position:relative; z-index:1; }
+#profile .hero-orbits { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; color:var(--accent,#3b82f6); overflow:hidden; }
+.hero-orbits .orbit-ring { fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke; opacity:.24; }
+.hero-orbits .orbit-track { fill:none; stroke:currentColor; stroke-width:.8; vector-effect:non-scaling-stroke; opacity:.19; stroke-dasharray:4 9; }
+.hero-orbits .orbit-particle { fill:currentColor; opacity:.64; }
+.hero-orbits .orbit-spin { transform-box:view-box; transform-origin:240px 240px; animation:hero-orbit-spin 34s linear infinite; }
+.hero-orbits .orbit-spin.reverse { animation-direction:reverse; animation-duration:47s; }
+.hero-orbits .orbit-drift { animation:hero-orbit-drift 8s ease-in-out infinite alternate; }
+@keyframes hero-orbit-spin { to { transform:rotate(360deg); } }
+@keyframes hero-orbit-drift { from { transform:translate(0,0); } to { transform:translate(12px,-15px); } }
+@media(max-width:768px) { #profile .hero-orbits { opacity:.75; } }
+@media(prefers-reduced-motion:reduce) { .hero-orbits .orbit-spin,.hero-orbits .orbit-drift { animation:none; } }
