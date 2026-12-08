@@ -1,0 +1,24 @@
+/* Lightweight decorative geometry. Static until visible. */
+.orbit-host { position:relative; isolation:isolate; }
+.orbital-layer { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; color:var(--accent,#3b82f6); }
+.orbital-cluster { position:absolute; width:clamp(240px,38vw,520px); height:auto; overflow:visible; }
+.orbital-cluster.left { left:-6%; top:2%; }
+.orbital-cluster.right { right:-6%; bottom:0; }
+.orbital-ring { fill:none; stroke:currentColor; stroke-width:1.15; opacity:.36; }
+.orbital-track { fill:none; stroke:currentColor; stroke-width:1; stroke-dasharray:5 8; opacity:.29; }
+.orbital-dot { fill:currentColor; opacity:.78; }
+.orbital-star { fill:#111; opacity:.65; }
+.orbital-spin { transform-origin:240px 240px; animation:orbital-rotate 32s linear infinite; animation-play-state:paused; }
+.orbital-spin.reverse { animation-direction:reverse; animation-duration:46s; }
+.orbital-float { animation:orbital-drift 7s ease-in-out infinite alternate; animation-play-state:paused; }
+.orbit-active .orbital-spin,.orbit-active .orbital-float { animation-play-state:running; }
+@keyframes orbital-rotate { to { transform:rotate(360deg); } }
+@keyframes orbital-drift { to { transform:translate(8px,-10px); } }
+@media(max-width:640px) {
+  .orbital-cluster { width:240px; }
+  .orbital-cluster.left { left:-95px; top:0; }
+  .orbital-cluster.right { right:-95px; bottom:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orbital-spin,.orbital-float { animation:none!important; }
+}
